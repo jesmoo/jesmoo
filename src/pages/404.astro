@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n';
+
+const en = t('en').notFound;
+const es = t('es').notFound;
+---
+
+<Base lang="en" title={en.title} description={en.body} hasPair={false} noindex>
+  <section class="wrap pt-20 sm:pt-32">
+    <div class="margin-grid">
+      <p class="tabular font-display text-6xl leading-none text-accent">404</p>
+      <div>
+        <h1 class="text-4xl sm:text-6xl">{en.title}</h1>
+        <p class="mt-4 max-w-[52ch] text-lg text-muted">{en.body}</p>
+        <p class="mt-2 max-w-[52ch] text-lg text-muted" lang="es">{es.body}</p>
+        <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/">{en.home}</a>
+          <a href="/es/" lang="es" hreflang="es">{en.homeEs}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

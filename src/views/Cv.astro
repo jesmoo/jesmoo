@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { localize, t, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+const files = [
+  { href: SITE.cvPath.en, label: dict.cv.en, hreflang: 'en' },
+  { href: SITE.cvPath.es, label: dict.cv.es, hreflang: 'es' },
+];
+if (lang === 'es') files.reverse();
+---
+
+<Base lang={lang} title={dict.cv.title} description={dict.cv.description} ogImage={`/og/${lang}/cv.png`}>
+  <PageHeader title={dict.cv.title} lead={dict.cv.lead}>
+    <ul class="mt-8 flex flex-col gap-3 sm:flex-row">
+      {
+        files.map((f, i) => (
+          <li>
+            <a
+              href={f.href}
+              hreflang={f.hreflang}
+              type="application/pdf"
+              class:list={[
+                'inline-flex min-h-12 items-center gap-2 rounded-ui px-5 font-medium no-underline',
+                i === 0 ? 'bg-accent text-on-accent' : 'border border-border-strong hover:border-text',
+              ]}
+            >
+              <Icon name="download" />
+              {f.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 text-muted">
+      <a href={localize(lang, '/experience/')}>{dict.nav.experience}</a> · <a href={localize(lang, '/work/')}>{dict.nav.work}</a> ·
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </p>
+  </PageHeader>
+</Base>

@@ -1,0 +1,61 @@
+---
+/** A left-to-right (top-to-bottom on small screens) flow of steps, drawn with tokens only. */
+interface Props {
+  caption: string;
+  steps: { label: string; note?: string }[];
+  title: string;
+}
+const { caption, steps, title } = Astro.props;
+---
+
+<figure class="my-12" aria-labelledby="flow-caption">
+  <p class="mb-4 text-sm text-muted">{title}</p>
+  <ol class="flow grid gap-3">
+    {
+      steps.map((s, i) => (
+        <li class="flow-step relative rounded-ui border border-border-strong bg-surface p-4">
+          <span class="tabular block text-xs text-muted" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="mt-1 block font-medium leading-snug">{s.label}</span>
+          {s.note && <span class="mt-1.5 block text-sm leading-snug text-muted">{s.note}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption id="flow-caption" class="mt-4 max-w-[68ch] text-sm text-muted">{caption}</figcaption>
+</figure>
+
+<style>
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (width >= 48rem) {
+    .flow {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+    .flow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -1.45rem;
+      width: 1.1rem;
+      height: 1px;
+      background: var(--c-border-strong);
+    }
+    .flow-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: calc(50% - 4px);
+      right: -1.45rem;
+      width: 7px;
+      height: 7px;
+      border-top: 1px solid var(--c-border-strong);
+      border-right: 1px solid var(--c-border-strong);
+      transform: rotate(45deg);
+      transform-origin: center;
+    }
+  }
+</style>

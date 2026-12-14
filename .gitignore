@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.design-plans/
+.claude/
+.DS_Store
+.dev.vars*
+*.log

@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { localize, slugOf, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  items: CollectionEntry<'projects'>[];
+}
+const { lang, items } = Astro.props;
+---
+
+<ol class="divide-y divide-border">
+  {
+    items.map((p) => {
+      const lead = p.data.readouts[0];
+      return (
+        <li class="group relative grid gap-x-8 gap-y-2 py-6 first:pt-0 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div class="min-w-0">
+            <h3 class="text-[1.45rem] leading-snug">
+              <a href={localize(lang, `/work/${slugOf(p.id)}/`)} class="no-underline after:absolute after:inset-0 group-hover:underline group-hover:decoration-accent">
+                {p.data.title}
+              </a>
+            </h3>
+            <p class="mt-2 max-w-[62ch] text-muted">{p.data.outcome}</p>
+            <p class="mt-3 text-sm text-muted">
+              {p.data.context} · {p.data.period} · {p.data.stack.slice(0, 3).join(', ')}
+            </p>
+          </div>
+          {lead && (
+            <p class="tabular order-first font-display text-2xl leading-none text-accent sm:order-none sm:pt-1 sm:text-right sm:text-3xl">
+              {lead.value}
+            </p>
+          )}
+        </li>
+      );
+    })
+  }
+</ol>

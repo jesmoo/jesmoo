@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Readouts from '../components/Readouts.astro';
+import Section from '../components/Section.astro';
+import WorkList from '../components/WorkList.astro';
+import PostList from '../components/PostList.astro';
+import { getExperience, getPosts, getProjects } from '../lib/content';
+import { formatMonth, localize, slugOf, t, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+const h = dict.home;
+
+const projects = await getProjects(lang);
+const featured = projects.filter((p) => p.data.kind === 'work' && p.data.featured).slice(0, 3);
+const personal = projects.filter((p) => p.data.kind === 'personal');
+const posts = (await getPosts(lang)).slice(0, 4);
+const experience = await getExperience(lang);
+const agentPost = (await getPosts(lang)).find((p) => slugOf(p.id) === 'specify-constrain-review-verify');
+---
+
+<Base lang={lang} title={dict.meta.homeTitle} description={dict.meta.homeDescription} ogType="profile">
+  <section class="wrap pt-14 sm:pt-24">
+    <h1 class="display-xl max-w-[17ch]">{h.h1}</h1>
+    <div class="margin-grid mt-10 sm:mt-14">
+      <ul class="order-last space-y-1 text-sm text-muted lg:order-none lg:pt-1.5">
+        {h.fit.map((f) => <li>{f}</li>)}
+      </ul>
+      <div class="max-w-[60ch] space-y-4 text-lg leading-relaxed sm:text-xl">
+        <p>{h.intro}</p>
+        <p class="text-muted">{h.introNow}</p>
+        {
+          SITE.openToWork && (
+            <p class="flex items-center gap-2.5 pt-2 text-base text-text">
+              <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              {h.open}
+            </p>
+          )
+        }
+        <div class="flex flex-wrap gap-3 pt-2 text-base">
+          <a
+            href={`mailto:${SITE.email}`}
+            class="inline-flex min-h-12 items-center gap-2 rounded-ui bg-accent px-5 font-medium text-on-accent no-underline transition-transform active:translate-y-px"
+          >
+            <Icon name="mail" />
+            {h.ctaEmail}
+          </a>
+          <a
+            href={SITE.cvPath[lang]}
+            class="inline-flex min-h-12 items-center gap-2 rounded-ui border border-border-strong px-5 font-medium no-underline hover:border-text"
+          >
+            <Icon name="download" />
+            {h.ctaCv}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap mt-16 sm:mt-20">
+    <Readouts items={h.readouts} note={h.readoutsNote} selfReportedLabel={dict.a11y.selfReported} />
+  </div>
+
+  {
+    featured.length > 0 && (
+      <Section title={h.selectedWork} id="selected-work" link={{ href: localize(lang, '/work/'), label: h.allWork }}>
+        <WorkList lang={lang} items={featured} />
+      </Section>
+    )
+  }
+
+  <Section title={h.howTitle} id="how-i-work">
+    <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-3">
+      {
+        h.how.map((step) => (
+          <div>
+            <dt class="font-display text-xl leading-snug">{step.term}</dt>
+            <dd class="mt-2 text-muted">{step.body}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="mt-10 max-w-[62ch] border-l border-border-strong pl-5">
+      <h3 class="text-lg">{h.aiTitle}</h3>
+      <p class="mt-2 text-muted">{h.ai}</p>
+      {agentPost && <a href={localize(lang, `/blog/${slugOf(agentPost.id)}/`)} class="mt-3 inline-block text-sm">{h.aiLink}</a>}
+    </div>
+  </Section>
+
+  {
+    posts.length > 0 && (
+      <Section title={h.writing} id="writing" link={{ href: localize(lang, '/blog/'), label: h.allWriting }}>
+        <PostList lang={lang} posts={posts} showDate={false} />
+      </Section>
+    )
+  }
+
+  {
+    personal.length > 0 && (
+      <Section title={h.projects} id="side-projects">
+        <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {personal.map((p) => (
+            <li class="group relative">
+              <h3 class="text-xl leading-snug">
+                <a href={localize(lang, `/work/${slugOf(p.id)}/`)} class="no-underline after:absolute after:inset-0 group-hover:underline group-hover:decoration-accent">
+                  {p.data.title}
+                </a>
+              </h3>
+              <p class="mt-1.5 text-muted">{p.data.description}</p>
+              <p class="mt-2 text-sm text-muted">{p.data.stack.slice(0, 4).join(', ')}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  {
+    experience.length > 0 && (
+      <Section title={h.experience} id="experience" link={{ href: localize(lang, '/experience/'), label: h.fullExperience }}>
+        <ol class="divide-y divide-border">
+          {experience.map((e) => (
+            <li class="grid gap-x-8 gap-y-0.5 py-3 first:pt-0 sm:grid-cols-[11rem_minmax(0,1fr)]">
+              <span class="tabular text-sm text-muted sm:pt-0.5">
+                {formatMonth(lang, e.data.start)} – {e.data.end ? formatMonth(lang, e.data.end) : dict.experience.present}
+              </span>
+              <span>
+                {e.data.title} <span class="text-muted">· {e.data.org}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    )
+  }
+
+  <Section title={h.stackTitle} id="stack">
+    <dl class="divide-y divide-border">
+      {
+        h.stack.map((s) => (
+          <div class="grid gap-x-8 py-3 first:pt-0 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+            <dt class="text-sm text-muted sm:pt-0.5">{s.group}</dt>
+            <dd>{s.items}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <section class="wrap mt-24 sm:mt-32" aria-labelledby="closing">
+    <div class="border-t border-border pt-10">
+      <h2 id="closing" class="max-w-[22ch] text-3xl leading-tight sm:text-5xl">{h.closingTitle}</h2>
+      <p class="mt-4 max-w-[52ch] text-lg text-muted">{h.closingBody}</p>
+      <a href={`mailto:${SITE.email}`} class="mt-6 inline-flex items-center gap-2 font-display text-2xl decoration-accent sm:text-3xl">
+        {SITE.email}
+        <Icon name="arrow-right" size={24} />
+      </a>
+    </div>
+  </section>
+</Base>

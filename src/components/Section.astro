@@ -1,0 +1,28 @@
+---
+/** A home/page section: hairline rule, heading in the margin column, content beside it. */
+interface Props {
+  title: string;
+  id?: string;
+  link?: { href: string; label: string };
+}
+const { title, id, link } = Astro.props;
+const headingId = id ?? title.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '-');
+---
+
+<section class="wrap mt-20 sm:mt-28" aria-labelledby={headingId}>
+  <div class="margin-grid border-t border-border pt-6">
+    <div class="flex items-baseline justify-between gap-4 lg:block">
+      <h2 id={headingId} class="text-2xl leading-tight lg:sticky lg:top-6">{title}</h2>
+      {
+        link && (
+          <a href={link.href} class="shrink-0 text-sm text-muted lg:mt-3 lg:inline-block">
+            {link.label}
+          </a>
+        )
+      }
+    </div>
+    <div class="min-w-0">
+      <slot />
+    </div>
+  </div>
+</section>

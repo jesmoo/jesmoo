@@ -1,0 +1,35 @@
+---
+interface Readout {
+  value: string;
+  label: string;
+  selfReported?: boolean;
+}
+interface Props {
+  items: readonly Readout[];
+  note?: string;
+  selfReportedLabel: string;
+  size?: 'lg' | 'md';
+}
+const { items, note, selfReportedLabel, size = 'lg' } = Astro.props;
+---
+
+<div>
+  <dl class:list={['grid divide-y divide-border border-y border-border sm:divide-x sm:divide-y-0', items.length > 2 ? 'sm:grid-cols-3' : items.length === 2 ? 'sm:grid-cols-2' : '']}>
+    {
+      items.map((r) => (
+        <div class="flex flex-col gap-2 py-5 sm:px-6 sm:first:pl-0">
+          <dt class="max-w-[30ch] text-sm leading-snug text-muted">{r.label}</dt>
+          <dd class:list={['order-first tabular font-display leading-none tracking-tight', size === 'lg' ? 'text-4xl sm:text-[2.6rem]' : 'text-3xl']}>
+            {r.value}
+            {r.selfReported && (
+              <sup class="ml-0.5 align-super text-base text-accent" title={selfReportedLabel}>
+                *<span class="sr-only">{selfReportedLabel}</span>
+              </sup>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  {note && <p class="mt-3 text-sm text-muted"><span class="text-accent" aria-hidden="true">*</span> {note}</p>}
+</div>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import WorkList from '../components/WorkList.astro';
+import { getProjects } from '../lib/content';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+const projects = await getProjects(lang);
+const work = projects.filter((p) => p.data.kind === 'work');
+const personal = projects.filter((p) => p.data.kind === 'personal');
+const graph = [
+  {
+    '@type': 'CollectionPage',
+    name: dict.work.title,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    inLanguage: lang,
+    author: { '@id': 'https://jesmoo.com/#person' },
+  },
+];
+---
+
+<Base lang={lang} title={dict.work.title} description={dict.work.description} ogImage={`/og/${lang}/work.png`} graph={graph}>
+  <PageHeader title={dict.work.title} lead={dict.work.intro} />
+  {
+    work.length > 0 && (
+      <Section title={dict.work.workHeading} id="at-work">
+        <WorkList lang={lang} items={work} />
+      </Section>
+    )
+  }
+  {
+    personal.length > 0 && (
+      <Section title={dict.work.personalHeading} id="side-projects">
+        <WorkList lang={lang} items={personal} />
+      </Section>
+    )
+  }
+</Base>

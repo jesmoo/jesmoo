@@ -1,0 +1,41 @@
+---
+import { t, localize, type Lang } from '../i18n';
+import { SITE, SOCIAL } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+const year = new Date().getUTCFullYear();
+const internal = [
+  { href: localize(lang, '/uses/'), label: dict.footer.uses },
+  { href: localize(lang, '/now/'), label: dict.footer.now },
+  { href: localize(lang, '/cv/'), label: dict.footer.cv },
+  { href: localize(lang, '/privacy/'), label: dict.footer.privacy },
+  { href: lang === 'en' ? '/rss.xml' : '/es/rss.xml', label: dict.footer.rss },
+];
+---
+
+<footer class="wrap no-print mt-24 border-t border-border pt-8 pb-12 text-sm text-muted">
+  <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+    <div class="space-y-1">
+      <p class="text-text">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+      <p>© {year} {SITE.name}. {dict.footer.license}</p>
+      <p>
+        {dict.footer.built}{' '}
+        <a href={SITE.repo} rel="noopener">{dict.footer.source}</a>
+      </p>
+    </div>
+    <nav aria-label={dict.a11y.footerNav} class="grid grid-cols-2 gap-x-10 gap-y-1">
+      <ul class="space-y-1">
+        {internal.map((l) => <li><a href={l.href} class="no-underline hover:underline">{l.label}</a></li>)}
+      </ul>
+      <ul class="space-y-1">
+        {SOCIAL.map((s) => <li><a href={s.href} rel="me noopener" class="no-underline hover:underline">{s.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>

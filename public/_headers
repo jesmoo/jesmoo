@@ -1,0 +1,23 @@
+# Security headers for every response. Fetch directives (script-src, style-src with hashes)
+# come from Astro's <meta> CSP; this header adds what a meta tag cannot carry.
+/*
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-site
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/og/*
+  ! Cross-Origin-Resource-Policy
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/cv/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=604800

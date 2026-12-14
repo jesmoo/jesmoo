@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PostList from '../components/PostList.astro';
+import Icon from '../components/Icon.astro';
+import { getPosts } from '../lib/content';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+const posts = await getPosts(lang);
+const byYear = Map.groupBy(posts, (p) => p.data.pubDate.getUTCFullYear());
+---
+
+<Base lang={lang} title={dict.blog.title} description={dict.blog.description} ogImage={`/og/${lang}/blog.png`}>
+  <PageHeader title={dict.blog.title} lead={dict.blog.intro}>
+    <a href={lang === 'en' ? '/rss.xml' : '/es/rss.xml'} class="mt-5 inline-flex items-center gap-1.5 text-sm text-muted">
+      <Icon name="rss" size={16} />
+      {dict.blog.rss}
+    </a>
+  </PageHeader>
+  {
+    [...byYear.entries()].map(([year, list]) => (
+      <section class="wrap mt-16" aria-labelledby={`y-${year}`}>
+        <div class="margin-grid border-t border-border pt-6">
+          <h2 id={`y-${year}`} class="tabular text-2xl">{year}</h2>
+          <PostList lang={lang} posts={list} showDate={new Set(list.map((p) => p.data.pubDate.valueOf())).size > 1} />
+        </div>
+      </section>
+    ))
+  }
+</Base>

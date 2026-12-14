@@ -1,0 +1,58 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { t, localize, pairedPath, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  lang: Lang;
+  hasPair: boolean;
+}
+const { lang, hasPair } = Astro.props;
+const dict = t(lang);
+const path = Astro.url.pathname;
+const items = [
+  { href: localize(lang, '/work/'), label: dict.nav.work },
+  { href: localize(lang, '/blog/'), label: dict.nav.writing },
+  { href: localize(lang, '/experience/'), label: dict.nav.experience },
+  { href: localize(lang, '/about/'), label: dict.nav.about },
+  { href: localize(lang, '/contact/'), label: dict.nav.contact },
+];
+const isCurrent = (href: string) => (href === '/' || href === '/es/' ? path === href : path.startsWith(href));
+const otherHref = hasPair ? pairedPath(lang, path) : lang === 'en' ? '/es/' : '/';
+---
+
+<header class="wrap no-print pt-6 pb-4 sm:pt-8">
+  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+    <a href={localize(lang, '/')} class="font-display text-xl tracking-tight no-underline" aria-label={`${SITE.name}, home`}>
+      {SITE.name}
+    </a>
+    <div class="flex items-center gap-1 sm:order-3">
+      <a
+        href={otherHref}
+        hreflang={lang === 'en' ? 'es' : 'en'}
+        lang={lang === 'en' ? 'es' : 'en'}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-ui px-2 text-sm font-medium text-muted no-underline hover:text-text"
+        aria-label={dict.a11y.otherLang}
+        title={dict.a11y.otherLang}>{dict.a11y.otherLangShort}</a
+      >
+      <ThemeToggle lang={lang} />
+    </div>
+    <nav aria-label={dict.a11y.primaryNav} class="w-full sm:order-2 sm:ml-auto sm:w-auto">
+      <ul class="flex justify-between whitespace-nowrap text-[0.9rem] sm:justify-start sm:gap-1 sm:text-[0.95rem]">
+        {
+          items.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class="inline-flex min-h-11 items-center text-muted no-underline hover:text-text sm:px-2 aria-[current=page]:text-text aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

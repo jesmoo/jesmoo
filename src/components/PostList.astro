@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, localize, slugOf, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  posts: CollectionEntry<'posts'>[];
+  /** Hide the date column when every post shares the same date context (e.g. grouped by year). */
+  showDate?: boolean;
+}
+const { lang, posts, showDate = true } = Astro.props;
+---
+
+<ul class="divide-y divide-border">
+  {
+    posts.map((post) => (
+      <li class:list={['grid gap-x-8 gap-y-1 py-4 first:pt-0', showDate && 'sm:grid-cols-[8.5rem_minmax(0,1fr)]']}>
+        {showDate && (
+          <time datetime={post.data.pubDate.toISOString().slice(0, 10)} class="tabular pt-0.5 text-sm text-muted">
+            {formatDate(lang, post.data.pubDate, 'short')}
+          </time>
+        )}
+        <div>
+          <a href={localize(lang, `/blog/${slugOf(post.id)}/`)} class="text-lg leading-snug no-underline hover:underline hover:decoration-accent">
+            {post.data.title}
+          </a>
+          <p class="mt-1 text-sm text-muted">{post.data.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

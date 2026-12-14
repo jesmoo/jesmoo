@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const dict = t(Astro.props.lang);
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-label-dark={dict.a11y.toDark}
+  data-label-light={dict.a11y.toLight}
+  aria-label={dict.a11y.toDark}
+  class="inline-flex size-11 items-center justify-center rounded-ui text-muted hover:text-text"
+>
+  <Icon name="moon" class="dark:hidden" />
+  <Icon name="sun" class="hidden dark:block" />
+</button>
+
+
+<script>
+  const root = document.documentElement;
+  const sync = (button: HTMLButtonElement) => {
+    const dark = root.dataset.theme === 'dark';
+    button.setAttribute('aria-label', (dark ? button.dataset.labelLight : button.dataset.labelDark) ?? '');
+  };
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    sync(button);
+    button.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+      sync(button);
+    });
+  }
+</script>

@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { getExperience } from '../lib/content';
+import { formatMonth, t, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+const roles = await Promise.all((await getExperience(lang)).map(async (e) => ({ e, Content: (await render(e)).Content })));
+---
+
+<Base lang={lang} title={dict.experience.title} description={dict.experience.description} ogImage={`/og/${lang}/experience.png`}>
+  <PageHeader title={dict.experience.title} lead={dict.experience.intro}>
+    <a href={SITE.cvPath[lang]} class="mt-6 inline-flex items-center gap-2 text-sm font-medium">
+      <Icon name="download" size={16} />
+      {dict.home.ctaCv}
+    </a>
+  </PageHeader>
+  <div class="wrap mt-14">
+    <ol>
+      {
+        roles.map(({ e, Content }) => (
+          <li class="margin-grid border-t border-border py-8">
+            <p class="tabular text-sm text-muted lg:pt-1.5">
+              {formatMonth(lang, e.data.start)} – {e.data.end ? formatMonth(lang, e.data.end) : dict.experience.present}
+            </p>
+            <div>
+              <h2 class="text-2xl leading-snug">
+                {e.data.title} <span class="text-muted">· {e.data.org}</span>
+              </h2>
+              <p class="mt-1 text-sm text-muted">{e.data.location}</p>
+              <div class="prose mt-4 max-w-[70ch] text-base">
+                <Content />
+              </div>
+              <p class="mt-4 text-sm text-muted">{e.data.stack.join(', ')}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>

@@ -1,0 +1,109 @@
+---
+import { render, getEntry, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { hasTranslation } from '../lib/content';
+import { formatDate, localize, readingMinutes, slugOf, t, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  entry: CollectionEntry<'posts'>;
+}
+const { entry } = Astro.props;
+const lang = entry.data.lang as Lang;
+const dict = t(lang);
+const slug = slugOf(entry.id);
+const { Content } = await render(entry);
+const hasPair = await hasTranslation('posts', entry);
+const caseStudy = entry.data.caseStudy ? await getEntry(entry.data.caseStudy) : undefined;
+const minutes = readingMinutes(entry.body);
+const url = new URL(Astro.url.pathname, SITE.url).href;
+const iso = (d: Date) => `${d.toISOString().slice(0, 10)}T09:00:00${SITE.utcOffset}`;
+const graph = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: entry.data.title,
+    description: entry.data.description,
+    inLanguage: lang,
+    url,
+    mainEntityOfPage: url,
+    image: new URL(`/og/${lang}/blog/${slug}.png`, SITE.url).href,
+    datePublished: iso(entry.data.pubDate),
+    dateModified: iso(entry.data.updatedDate ?? entry.data.pubDate),
+    author: { '@id': `${SITE.url}/#person`, name: SITE.name, url: `${SITE.url}/` },
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    keywords: entry.data.tags.join(', '),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: new URL(localize(lang, '/'), SITE.url).href },
+      { '@type': 'ListItem', position: 2, name: dict.blog.title, item: new URL(localize(lang, '/blog/'), SITE.url).href },
+      { '@type': 'ListItem', position: 3, name: entry.data.title },
+    ],
+  },
+];
+---
+
+<Base
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.description}
+  hasPair={hasPair}
+  ogImage={`/og/${lang}/blog/${slug}.png`}
+  ogType="article"
+  graph={graph}
+  publishedTime={entry.data.pubDate}
+  modifiedTime={entry.data.updatedDate}
+>
+  <article>
+    <header class="wrap pt-12 sm:pt-16">
+      <div class="margin-grid">
+        <nav class="no-print text-sm">
+          <a href={localize(lang, '/blog/')} class="inline-flex items-center gap-1.5 text-muted no-underline hover:text-text">
+            <Icon name="arrow-left" size={16} />
+            {dict.blog.back}
+          </a>
+        </nav>
+        <div>
+          <h1 class="max-w-[24ch] text-4xl leading-[1.1] sm:text-5xl">{entry.data.title}</h1>
+          <p class="mt-5 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
+            <time datetime={entry.data.pubDate.toISOString().slice(0, 10)} class="tabular">{formatDate(lang, entry.data.pubDate)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{dict.blog.readTime(minutes)}</span>
+            {
+              entry.data.updatedDate && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {dict.blog.updated}{' '}
+                    <time datetime={entry.data.updatedDate.toISOString().slice(0, 10)}>{formatDate(lang, entry.data.updatedDate)}</time>
+                  </span>
+                </>
+              )
+            }
+          </p>
+        </div>
+      </div>
+    </header>
+    <div class="wrap mt-10">
+      <div class="margin-grid">
+        <aside class="text-sm lg:sticky lg:top-6 lg:self-start">
+          {
+            caseStudy && (
+              <p>
+                <span class="block text-muted">{dict.blog.caseStudy}</span>
+                <a href={localize(lang, `/work/${slugOf(caseStudy.id)}/`)}>{caseStudy.data.title}</a>
+              </p>
+            )
+          }
+          {entry.data.tags.length > 0 && <p class="mt-4 text-muted">{entry.data.tags.join(' · ')}</p>}
+        </aside>
+        <div class="prose min-w-0">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>

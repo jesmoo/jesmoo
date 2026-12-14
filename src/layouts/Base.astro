@@ -1,0 +1,149 @@
+---
+import { Font } from 'astro:assets';
+import themeInit from '../scripts/theme-init.js?raw';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, SOCIAL } from '../site';
+import { t, pairedPath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Whether the same page exists in the other language. */
+  hasPair?: boolean;
+  /** Path of the generated social card, e.g. "/og/en/work/x.png". */
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  /** Extra JSON-LD nodes merged into the page @graph. */
+  graph?: Record<string, unknown>[];
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+}
+
+const {
+  lang,
+  title,
+  description,
+  hasPair = true,
+  ogImage = `/og/${lang}/default.png`,
+  ogType = 'website',
+  graph = [],
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+} = Astro.props;
+
+const dict = t(lang);
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const otherHref = new URL(pairedPath(lang, path), SITE.url).href;
+const enHref = lang === 'en' ? canonical : otherHref;
+const ogUrl = new URL(ogImage, SITE.url).href;
+const fullTitle = path === '/' || path === '/es/' ? title : `${title}${dict.meta.titleSuffix}`;
+
+const person = {
+  '@type': 'Person',
+  '@id': `${SITE.url}/#person`,
+  name: SITE.name,
+  alternateName: [SITE.nameAscii, SITE.handle],
+  url: `${SITE.url}/`,
+  jobTitle: lang === 'en' ? 'Senior Software Engineer' : 'Ingeniero de Software Senior',
+  homeLocation: {
+    '@type': 'Place',
+    address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
+  },
+  knowsLanguage: ['es', 'en'],
+  knowsAbout: ['TypeScript', 'Node.js', 'React', 'MongoDB', 'PostgreSQL', 'Query performance', 'Messaging consent', 'Cloudflare Workers'],
+  sameAs: SOCIAL.map((s) => s.href),
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: `${SITE.url}/`,
+  name: SITE.name,
+  alternateName: [SITE.nameAscii, 'jesmoo.com'],
+  inLanguage: ['en', 'es'],
+  publisher: { '@id': `${SITE.url}/#person` },
+};
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [person, website, ...graph] }).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      hasPair && (
+        <>
+          <link rel="alternate" hreflang={lang} href={canonical} />
+          <link rel="alternate" hreflang={other} href={otherHref} />
+          <link rel="alternate" hreflang="x-default" href={enHref} />
+        </>
+      )
+    }
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={SITE.name} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} (${lang.toUpperCase()})`} href={lang === 'en' ? '/rss.xml' : '/es/rss.xml'} />
+    {SOCIAL.map((s) => <link rel="me" href={s.href} />)}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content={dict.locale} />
+    {hasPair && <meta property="og:locale:alternate" content={t(other).locale} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@jesmoo" />
+
+    <Font cssVariable="--ff-sans" preload />
+    <Font cssVariable="--ff-mono" />
+    <Font cssVariable="--ff-display" preload />
+
+    <script is:inline set:html={themeInit} />
+    <script type="application/ld+json" set:html={jsonLd} />
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: SITE.analyticsToken })}
+        />
+      )
+    }
+  </head>
+  <body class="bg-bg text-text">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-text focus:px-4 focus:py-2 focus:text-bg"
+      >{dict.a11y.skip}</a
+    >
+    <Header lang={lang} hasPair={hasPair} />
+    <main id="main" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

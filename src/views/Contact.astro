@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { t, type Lang } from '../i18n';
+import { SITE, SOCIAL } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+---
+
+<Base lang={lang} title={dict.contact.title} description={dict.contact.description} ogImage={`/og/${lang}/contact.png`}>
+  <PageHeader title={dict.contact.title} lead={dict.contact.lead}>
+    <p class="mt-4 max-w-[58ch] text-muted">{dict.contact.body}</p>
+    {
+      SITE.openToWork && (
+        <p class="mt-4 flex items-center gap-2.5">
+          <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          {dict.home.open}
+        </p>
+      )
+    }
+    <a href={`mailto:${SITE.email}`} class="mt-8 inline-flex items-center gap-3 font-display text-3xl decoration-accent sm:text-5xl">
+      {SITE.email}
+      <Icon name="arrow-right" size={28} />
+    </a>
+    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-muted">
+      {dict.home.fit.map((f) => <li>{f}</li>)}
+    </ul>
+  </PageHeader>
+  <div class="wrap mt-16">
+    <div class="margin-grid border-t border-border pt-6">
+      <h2 class="text-2xl">{dict.contact.elsewhere}</h2>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {
+          SOCIAL.map((s) => (
+            <li>
+              <a href={s.href} rel="me noopener" class="inline-flex items-center gap-1.5 text-lg">
+                {s.label}
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+              <span class="block text-sm text-muted">{new URL(s.href).host.replace('www.', '')}{new URL(s.href).pathname}</span>
+            </li>
+          ))
+        }
+        <li>
+          <a href={SITE.cvPath[lang]} class="inline-flex items-center gap-1.5 text-lg">
+            {dict.contact.cv}
+            <Icon name="download" size={16} />
+          </a>
+          <span class="block text-sm text-muted">PDF</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</Base>
