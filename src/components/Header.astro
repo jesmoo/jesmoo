@@ -32,8 +32,8 @@ const otherHref = hasPair ? pairedPath(lang, path) : lang === 'en' ? '/es/' : '/
         hreflang={lang === 'en' ? 'es' : 'en'}
         lang={lang === 'en' ? 'es' : 'en'}
         class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-ui px-2 text-sm font-medium text-muted no-underline hover:text-text"
-        aria-label={dict.a11y.otherLang}
-        title={dict.a11y.otherLang}>{dict.a11y.otherLangShort}</a
+        title={dict.a11y.otherLang}
+        ><span aria-hidden="true">{dict.a11y.otherLangShort}</span><span class="sr-only">{dict.a11y.otherLangShort} · {dict.a11y.otherLang}</span></a
       >
       <ThemeToggle lang={lang} />
     </div>

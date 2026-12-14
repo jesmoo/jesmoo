@@ -117,9 +117,9 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [per
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@jesmoo" />
 
-    <Font cssVariable="--ff-sans" preload />
+    <Font cssVariable="--ff-sans" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />
     <Font cssVariable="--ff-mono" />
-    <Font cssVariable="--ff-display" preload />
+    <Font cssVariable="--ff-display" preload={[{ weight: 500, style: 'normal', subset: 'latin' }]} />
 
     <script is:inline set:html={themeInit} />
     <script type="application/ld+json" set:html={jsonLd} />

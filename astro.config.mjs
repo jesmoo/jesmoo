@@ -22,15 +22,16 @@ const font = (name, cssVariable, weights, styles = ['normal']) => ({
   cssVariable,
   weights,
   styles,
-  subsets: /** @type {[string, ...string[]]} */ (['latin', 'latin-ext']),
+  // Latin covers English and Spanish (á é í ó ú ñ ¿ ¡); latin-ext only added weight.
+  subsets: /** @type {[string, ...string[]]} */ (['latin']),
   fallbacks: cssVariable === '--ff-mono' ? ['ui-monospace', 'monospace'] : ['ui-sans-serif', 'system-ui', 'sans-serif'],
 });
 
 /** "Ledger": Fraunces for display, Geist for text, JetBrains Mono for code. */
 const fonts = [
-  font('Fraunces', '--ff-display', [400, 500, 600], ['normal', 'italic']),
+  font('Fraunces', '--ff-display', [400, 500]),
   font('Geist', '--ff-sans', [400, 500, 600]),
-  font('JetBrains Mono', '--ff-mono', [400, 500]),
+  font('JetBrains Mono', '--ff-mono', [400]),
 ];
 
 export default defineConfig({
