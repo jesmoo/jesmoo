@@ -20,13 +20,13 @@ Sigo cuatro pasos, en este orden.
 3. **Arreglarlo.** El cambio más pequeño que elimine la causa.
 4. **Blindarlo.** Un índice, un guard, un validador o una alerta, para que el mismo problema no regrese sin que nadie lo note.
 
-Por ejemplo, bajé las queries de listas en las cuentas más grandes de unos 15 s a 235 ms (una cifra que medí yo), y el arreglo incluyó un guard para que un filtro que escanearía demasiado falle de forma visible. También me gusta borrar sistemas viejos cuando sale su reemplazo: un pull request mío eliminó decenas de miles de líneas.
+Por ejemplo, bajé las queries de listas en las cuentas más grandes de unos 15 s a 235 ms y el arreglo incluyó un guard para que un filtro que escanearía demasiado falle de forma visible. También me gusta borrar sistemas viejos cuando sale su reemplazo: un pull request mío eliminó un motor heredado completo.
 
-Los cambios riesgosos los hago por etapas: flags con valor por defecto explícito, migraciones en dry-run por defecto y una nota de riesgo en cada resumen.
+Los cambios riesgosos los hago por etapas: flags con valor por defecto explícito, migraciones en dry run por defecto y una nota de riesgo breve en cada descripción de PR.
 
 ## Cómo trabajo con IA
 
-Uso agentes de código todos los días, sobre todo Claude Code y el CLI de Codex. Mi regla es simple: yo especifico, acoto, reviso y verifico. Un agente de código escribió parte del código, y yo respondo por las decisiones de producción. No digo que escribí a mano lo que escribió un agente, y no presumo ningún multiplicador de productividad. Lo que sí puedo reclamar es lo que es mío: elegir qué construir, escribir las restricciones, encontrar los problemas y comprobar el resultado.
+Uso agentes de código todos los días, sobre todo Claude Code y el CLI de Codex. Escribo la especificación y las restricciones, reviso cada diff y corro las verificaciones antes de que algo salga. El método está en [Especificar, restringir, revisar, verificar](/es/blog/specify-constrain-review-verify/).
 
 ## Dónde y cuándo
 

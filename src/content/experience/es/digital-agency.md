@@ -1,9 +1,9 @@
 ---
 lang: es
 translationKey: digital-agency
-org: "Digital agency"
-title: "Software Engineer"
-location: "Cancún, México"
+org: "Agencia digital"
+title: "Ingeniero de software"
+location: "México"
 start: "2021-01"
 end: "2022-02"
 stack: [React, TypeScript, Python, Django]

@@ -18,7 +18,7 @@ const h = dict.home;
 
 const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.kind === 'work' && p.data.featured).slice(0, 3);
-const personal = projects.filter((p) => p.data.kind === 'personal');
+const personal = projects.filter((p) => p.data.kind === 'personal' && p.data.featured);
 const posts = (await getPosts(lang)).slice(0, 4);
 const experience = await getExperience(lang);
 const agentPost = (await getPosts(lang)).find((p) => slugOf(p.id) === 'specify-constrain-review-verify');
@@ -102,7 +102,7 @@ const agentPost = (await getPosts(lang)).find((p) => slugOf(p.id) === 'specify-c
 
   {
     personal.length > 0 && (
-      <Section title={h.projects} id="side-projects">
+      <Section title={h.projects} id="side-projects" link={{ href: localize(lang, '/work/'), label: h.allWork }}>
         <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {personal.map((p) => (
             <li class="group relative">

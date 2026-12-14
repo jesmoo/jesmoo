@@ -1,5 +1,5 @@
 ---
-title: "Uso"
+title: "Herramientas que uso"
 description: "Las herramientas que realmente uso: una Mac, los CLIs de Claude Code y Codex, TypeScript, Node.js, Astro, Expo, Cloudflare Workers, PostgreSQL y MongoDB."
 lang: es
 translationKey: uses
@@ -10,7 +10,7 @@ Esto es lo que uso hoy en mis propios repositorios. Es una lista de herramientas
 ## Equipo y agentes
 
 - Una Mac.
-- Claude Code y el CLI de Codex, yo escribo la especificación y reviso el resultado.
+- Claude Code y el CLI de Codex; yo escribo la especificación y reviso el resultado.
 
 ## Lenguajes y runtime
 

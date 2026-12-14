@@ -1,5 +1,6 @@
 ---
 title: "Egala: a local-first expense app with shared groups"
+seoTitle: "Egala: local-first expense app with groups"
 description: "A Spanish-first expense app where groups sync through one Durable Object each, with no accounts, plus its own site and store listing kept in the repo."
 lang: en
 translationKey: egala
@@ -67,7 +68,7 @@ Splitwise-style apps want an account and a connection. I wanted a budget and sch
 - A public site with calculators and guides at https://egala.app, and a Worker API behind it.
 - 53 test files in the app and 18 in the Worker, plus typecheck and lint, run before work is called done.
 
-I have no usage numbers to publish, and I would rather say that than guess.
+I have no usage numbers to publish.
 
 ## What I would do differently
 
@@ -79,4 +80,4 @@ I have no usage numbers to publish, and I would rather say that than guess.
 
 ## My part
 
-I own the product decisions, the architecture, the sync design, the Worker, the app, the site and the store listing. A coding agent wrote part of the code. I specify the work, set the constraints (the repository has instruction files and lint rules the agent must respect), review the diffs, run the checks and own what ships. I did not hand-write all of the code and I do not claim I did.
+I own the product decisions, the architecture, the sync design, the Worker, the app, the site and the store listing. A coding agent wrote part of the code. I specify the work, set the constraints (the repository has instruction files and lint rules the agent must respect), review the diffs, run the checks and own what ships. The code is private for now; I am happy to walk through it in a call.

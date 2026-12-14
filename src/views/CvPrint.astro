@@ -21,8 +21,9 @@ const L =
   lang === 'en'
     ? {
         title: 'Senior Software Engineer · Full-stack, backend-leaning',
+        where: `${SITE.city}, Mexico · UTC−6 · Remote`,
         summary:
-          'Full-stack engineer with more than five years across a US B2B SaaS, a SaaS startup, a fintech startup and a digital agency. I find production problems, root-cause them, fix them and fence them with an index, a guard, a validator or an alert. TypeScript, Node.js, React, MongoDB and PostgreSQL. I work with coding agents daily: I specify, constrain, review and verify, and I own the production decisions.',
+          'Full-stack engineer with more than five years across a US B2B SaaS, a SaaS startup, a fintech startup and a digital agency. I find production problems, root-cause them, fix them and fence them with an index, a guard, a validator or an alert. TypeScript, Node.js, React, MongoDB and PostgreSQL, plus Kafka, SQS and Cloudflare Workers.',
         summaryH: 'Summary',
         expH: 'Experience',
         projH: 'Selected side projects',
@@ -34,9 +35,10 @@ const L =
         note: 'Company names are omitted on purpose; references and details on request.',
       }
     : {
-        title: 'Ingeniero de Software Senior · Full-stack con enfoque en backend',
+        title: 'Ingeniero de software senior · Full-stack con enfoque en backend',
+        where: `${SITE.city}, México · UTC−6 · Remoto`,
         summary:
-          'Ingeniero full-stack con más de cinco años entre un SaaS B2B de EE. UU., un SaaS en etapa temprana, una fintech y una agencia digital. Encuentro problemas en producción, llego a la causa, los corrijo y los blindo con un índice, un guard, un validador o una alerta. TypeScript, Node.js, React, MongoDB y PostgreSQL. Trabajo a diario con agentes de código: especifico, acoto, reviso y verifico, y las decisiones de producción son mías.',
+          'Ingeniero full-stack con más de cinco años entre un SaaS B2B de EE. UU., un SaaS en etapa temprana, una fintech y una agencia digital. Encuentro problemas en producción, llego a la causa, los corrijo y los blindo con un índice, un guard, un validador o una alerta. TypeScript, Node.js, React, MongoDB y PostgreSQL, además de Kafka, SQS y Cloudflare Workers.',
         summaryH: 'Resumen',
         expH: 'Experiencia',
         projH: 'Proyectos personales destacados',
@@ -70,7 +72,7 @@ const host = (u: string) => u.replace(/^https:\/\/(www\.)?/, '');
         <p class="mt-1.5 text-[10.5pt]">{L.title}</p>
       </div>
       <ul class="text-right text-[8.6pt] leading-snug text-muted">
-        <li>{SITE.city}, Mexico · UTC−6 · Remote</li>
+        <li>{L.where}</li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href={SITE.url}>jesmoo.com</a></li>
         <li><a href={linkedin.href}>{host(linkedin.href)}</a> · <a href={github.href}>{host(github.href)}</a></li>
       </ul>

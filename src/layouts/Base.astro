@@ -10,6 +10,8 @@ import { t, pairedPath, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
   title: string;
+  /** Shorter <title> for search results; og:title keeps the full title. */
+  seoTitle?: string;
   description: string;
   /** Whether the same page exists in the other language. */
   hasPair?: boolean;
@@ -26,6 +28,7 @@ interface Props {
 const {
   lang,
   title,
+  seoTitle,
   description,
   hasPair = true,
   ogImage = `/og/${lang}/default.png`,
@@ -43,7 +46,7 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
 const otherHref = new URL(pairedPath(lang, path), SITE.url).href;
 const enHref = lang === 'en' ? canonical : otherHref;
 const ogUrl = new URL(ogImage, SITE.url).href;
-const fullTitle = path === '/' || path === '/es/' ? title : `${title}${dict.meta.titleSuffix}`;
+const fullTitle = path === '/' || path === '/es/' ? title : `${seoTitle ?? title}${dict.meta.titleSuffix}`;
 
 const person = {
   '@type': 'Person',
@@ -51,7 +54,7 @@ const person = {
   name: SITE.name,
   alternateName: [SITE.nameAscii, SITE.handle],
   url: `${SITE.url}/`,
-  jobTitle: lang === 'en' ? 'Senior Software Engineer' : 'Ingeniero de Software Senior',
+  jobTitle: lang === 'en' ? 'Senior Software Engineer' : 'Ingeniero de software senior',
   homeLocation: {
     '@type': 'Place',
     address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },

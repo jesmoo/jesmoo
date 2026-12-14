@@ -52,7 +52,7 @@ Dos reglas lo mantienen contenido. Nunca me hace una pregunta en el canal: si ne
 
 ## El efecto
 
-El efecto es donde estaría el daño, así que es la parte que quiero leer en un diff. Mezclar un pull request es un programa simple que revisa todas las condiciones en el momento de actuar:
+El efecto es donde estaría el daño, así que es la parte que quiero leer en un diff. Hacer merge de un pull request es un programa simple que revisa todas las condiciones en el momento de actuar:
 
 ```python
 def can_merge(pr):
@@ -67,7 +67,7 @@ def can_merge(pr):
     )
 ```
 
-El agente puede lograr que un pull request cumpla esas condiciones: arregla el check que falla, responde el hilo, resuelve el conflicto. No puede convencer al efecto de mezclar, porque el efecto no lee prosa. Además hay negaciones duras en la configuración del agente (sin push forzado, sin push a la rama principal) y un guard de push en los clones de los agentes que solo deja pasar ramas con prefijo de agente. Son cinturones por si un prompt se ignora.
+El agente puede lograr que un pull request cumpla esas condiciones: arregla el check que falla, responde el hilo, resuelve el conflicto. No puede convencer al efecto de hacer merge, porque el efecto no lee prosa. Además hay negaciones duras en la configuración del agente (sin push forzado, sin push a la rama principal) y un guard de push en los clones de los agentes que solo deja pasar ramas con prefijo de agente. Son cinturones por si un prompt se ignora.
 
 Borrar una rama y crear una tarjeta para otro agente siguen la misma regla. Todo lo irreversible es un script con prueba.
 
@@ -107,7 +107,7 @@ El mismo Worker también retransmite los webhooks del host del código. Verifica
 
 Escribiría primero la compuerta en cada bot nuevo. Mi primera versión del patrón fue un prompt, y la compuerta llegó hasta que medí el desperdicio.
 
-Haría que el Worker se niegue a arrancar sin su destino de alertas. En mi primera versión el interruptor registraba un latido faltante pero no podía avisarme hasta que configuré un secreto, o sea que parecía terminado y no lo estaba.
+Haría que el Worker se niegue a arrancar sin su destino de alertas. En mi primera versión el interruptor registraba un latido faltante pero no podía avisarme hasta que configuré un secreto.
 
 Y no usaría texto como contrato entre el agente y el planificador. El runtime cambió mi marca de "nada que reportar" por un aviso en una de sus rutas, y tres de esos avisos llegaron al canal de alertas antes de que los mapeara de vuelta. Un código de salida estructurado lo habría evitado.
 

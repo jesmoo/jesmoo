@@ -1,11 +1,12 @@
 ---
 title: "Atribución de campañas que sobrevive al acortador de links SMS"
+seoTitle: "Atribución de campañas con links SMS acortados"
 description: "Los clientes ven qué campaña generó cada conversión, en la lista y en exports, incluyendo contactos que regresan y campañas anteriores."
 lang: es
 translationKey: campaign-attribution
 kind: work
 context: "SaaS B2B de EE. UU."
-role: "Ingeniero full-stack: especifiqué, construí con un agente de código, verifiqué"
+role: "Ingeniero full-stack: especifiqué, construí, verifiqué"
 period: "2025 a 2026"
 stack: [TypeScript, Node.js, React, MongoDB]
 outcome: "Conversiones por campaña en la lista y en exports, bien acreditadas para contactos que regresan y para campañas previas al tracking."
@@ -29,10 +30,10 @@ El producto envía campañas de email y SMS en nombre de los clientes, muchas ve
 Los clientes no podían ver esa respuesta. La lista de campañas no mostraba conversiones por campaña, y tres huecos hacían que cualquier número fuera poco confiable:
 
 - Los links de SMS se acortan, y el identificador de campaña tenía que sobrevivir a ese paso.
-- Los contactos que regresan, personas que ya estaban en el sistema, quedaban fuera del funnel por una regla de exclusión por defecto, así que una campaña que los reactivaba no recibía crédito.
+- Los contactos que regresan, personas que ya estaban en el sistema, tenían que acreditarse a la campaña por la que llegaron.
 - Las campañas enviadas antes de que existiera el tracking no tenían atribución.
 
-Además, un link sin parámetros de tracking no producía atribución y nadie avisaba a quien lo enviaba.
+Un link sin parámetros de tracking no produce atribución, así que el producto ahora muestra una advertencia cuando a un link le faltan.
 
 ## Restricciones
 
@@ -45,17 +46,17 @@ Además, un link sin parámetros de tracking no producía atribución y nadie av
 
 **Conservar el id a través del acortador.** El identificador de campaña ahora se conserva en los links de SMS acortados. Tratar el link como una URL normal y esperar que el parámetro sobreviva funcionaría hasta que el primer link acortado lo pierda, y la falla sería silenciosa: las conversiones simplemente no se cuentan.
 
-**Acreditar a los contactos que regresan sin mover los totales.** La regla de exclusión por defecto oculta algunos registros del funnel. Dejé la regla como está. El snapshot nocturno ahora acredita a esos contactos ocultos a la campaña por la que llegaron, y el desglose por campaña lee ese crédito. Los totales del funnel siguen contando solo lo visible, y los desgloses por campaña acreditan a la campaña correcta. El costo es una diferencia que hay que explicar: una campaña puede mostrar una conversión que el funnel no cuenta. Lo acepté porque la alternativa cambiaba totales que los clientes ya usan.
+**Acreditar a los contactos que regresan sin mover los totales.** Un proceso periódico ahora acredita a los contactos que regresan a la campaña por la que llegaron, y el desglose por campaña lee ese crédito. Los totales del funnel siguen contando solo lo visible, y los desgloses por campaña acreditan a la campaña correcta. El costo es una diferencia que hay que explicar: una campaña puede mostrar una conversión que el funnel no cuenta. Lo acepté porque la alternativa cambiaba totales que los clientes ya usan.
 
 **Poner los conteos donde los clientes miran.** Los conteos de conversiones por campaña ahora se ven en la lista de campañas y en el export.
 
-**Backfill de campañas viejas.** Los contactos anteriores se acreditan a campañas enviadas antes de que existiera el tracking. Como todo backfill de producción que escribo, corre en dry-run por defecto, es aditivo y se puede repetir sin riesgo, así que una corrida equivocada se revisa antes de que cambie algo.
+**Backfill de campañas viejas.** Los contactos anteriores se acreditan a campañas enviadas antes de que existiera el tracking. Como todo backfill de producción que escribo, corre en dry run por defecto, es aditivo y se puede repetir sin riesgo, así que una corrida equivocada se revisa antes de que cambie algo.
 
 **Avisar de links sin tracking.** Cuando a un link le faltan sus parámetros de tracking, el producto ahora lo advierte, para que el hueco salga a la luz cuando todavía se puede corregir.
 
 ## Resultado
 
-Los clientes pueden responder "¿qué campaña produjo esto?" desde la lista y desde el export. Los contactos que regresan se acreditan a la campaña por la que llegaron, las campañas anteriores tienen atribución y un link sin tracking se señala. Casi todos los tickets del esfuerzo se cerraron (conteo del tracker de trabajo). No tengo una cifra de antes y después del comportamiento de los clientes, así que no publico ninguna.
+Los clientes pueden responder "¿qué campaña produjo esto?" desde la lista y desde el export. Los contactos que regresan se acreditan a la campaña por la que llegaron, las campañas anteriores tienen atribución y un link sin tracking se señala. No tengo una cifra de antes y después del comportamiento de los clientes, así que no publico ninguna.
 
 ## Qué haría diferente
 
@@ -65,4 +66,4 @@ También explicaría dentro del producto, junto a los números, la diferencia en
 
 ## Mi parte
 
-Elegí el enfoque y escribí las restricciones: totales consistentes y un backfill repetible. Verifiqué el resultado en un ambiente de verificación. Un agente de código escribió parte del código. Yo lo revisé y soy responsable de las decisiones de producción, incluida la de no tocar los totales del funnel.
+Elegí el enfoque y escribí las restricciones: totales consistentes y un backfill repetible. Verifiqué el resultado en un ambiente de staging. Revisé el trabajo y soy responsable de las decisiones de producción, incluida la de no tocar los totales del funnel.

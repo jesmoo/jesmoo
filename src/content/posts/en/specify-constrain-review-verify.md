@@ -1,5 +1,6 @@
 ---
 title: "Specify, constrain, review, verify: working with a coding agent"
+seoTitle: "Specify, constrain, review, verify with agents"
 description: "How I work with coding agents: a written spec, explicit constraints, a diff review and checks I define first, plus one bug that passed every automatic check."
 lang: en
 translationKey: specify-constrain-review-verify
@@ -8,9 +9,9 @@ tags: [ai, workflow, testing, code-review]
 caseStudy: en/agent-tooling
 ---
 
-I work with coding agents in four steps: I write the spec, I write the constraints, I read the diff, and I run checks that I defined before the agent started. A coding agent wrote part of the code I ship, and I own the production decisions in it. I did not hand-write that code and I will not describe it as if I did.
+I work with coding agents in four steps: I write the spec, I write the constraints, I read the diff, and I run checks that I defined before the agent started. A coding agent wrote part of the code I ship, and I own the production decisions in it.
 
-I make no productivity claim here. I have not measured one, and I am skeptical of the ones I read.
+I make no productivity claim here; I have not measured one.
 
 ## Specify
 
@@ -45,7 +46,7 @@ In my own tooling the constraints are stricter and written where an agent reads 
 
 I read the diff. This sounds obvious, and my own tool had to be changed to make it true. When another model writes a file through a tool call, the file never appears in the editor's diff view, and nothing prompts me to look. So every report from the delegation tool ends with the exact `git diff` command for what it wrote. Review is a step the system hands me, not one I remember to take.
 
-In production work the review has a second half. I run the change in a verification environment, not only read it. For anything that touches data I run the dry run against production and read the list of what it would change, record by record, before the real run.
+A change also gets run, not only read. For anything that touches data I do a dry run first and read what it would change before the real run.
 
 ## Verify
 
@@ -76,7 +77,7 @@ I also keep a retry rule: one retry with the diagnostics quoted, then escalate t
 
 ## At work
 
-The same loop applied to production work. I chose what to build, found the production problem, wrote the constraints, and then reviewed and verified what a background coding agent produced in a verification environment. I owned the follow-ups. The write-ups I attach to a change carry the flag default and the risk line, because the next person to read them may be me in six months.
+At work I apply the same loop: I write the constraints, then review and verify the result before it ships.
 
 ## What I would do differently
 

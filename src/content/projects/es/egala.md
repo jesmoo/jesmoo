@@ -1,5 +1,6 @@
 ---
 title: "Egala: app de gastos local-first con grupos compartidos"
+seoTitle: "Egala: app de gastos local-first con grupos"
 description: "App de gastos en español donde cada grupo se sincroniza con un Durable Object, sin cuentas, con su sitio y su ficha de tienda versionados en el repo."
 lang: es
 translationKey: egala
@@ -12,7 +13,7 @@ outcome: "Registro personal sin conexión y grupos compartidos con código de in
 readouts:
   - { value: "1 DO por grupo", label: "el código de invitación es el nombre del objeto; no hay cuentas", selfReported: false }
   - { value: "71 archivos test", label: "53 en la app y 18 en el Worker, contados en el repo", selfReported: false }
-  - { value: "168 commits", label: "del 2026-12-02 al 2026-12-13, contados del historial de git", selfReported: false }
+  - { value: "168 commits", label: "del 2 al 13 de diciembre de 2026, contados del historial de git", selfReported: false }
 flow:
   caption: "Cómo viaja un cambio en un grupo compartido. El servidor guarda el log, nunca el estado actual."
   steps:
@@ -31,7 +32,7 @@ featured: true
 
 Egala es una app de gastos en español (es-MX) que construyo como producto propio. Registra gastos personales por mes, maneja cuentas, define presupuestos por categoría (con una vista 50/30/20), ejecuta cargos agendados y divide gastos en grupos mostrando quién le debe a quién. El sitio público está en https://egala.app. No afirmo nada sobre tiendas, descargas ni ingresos.
 
-El primer commit es del 2026-12-02.
+El primer commit es del 2 de diciembre de 2026.
 
 ## El problema
 
@@ -67,7 +68,7 @@ Las apps tipo Splitwise piden una cuenta y conexión. Yo quería presupuesto y c
 - Un sitio público con calculadoras y guías en https://egala.app.
 - 53 archivos de test en la app y 18 en el Worker, más typecheck y lint, antes de dar algo por terminado.
 
-No tengo cifras de uso que publicar y prefiero decirlo a inventarlas.
+No tengo cifras de uso que publicar.
 
 ## Qué haría distinto
 
@@ -79,4 +80,4 @@ No tengo cifras de uso que publicar y prefiero decirlo a inventarlas.
 
 ## Mi parte
 
-Soy dueño del producto, la arquitectura, la sincronización, el Worker, la app, el sitio y la ficha de tienda. Un agente de código escribió parte del código. Yo especifico el trabajo, fijo las restricciones (el repo tiene archivos de instrucciones y reglas de lint que el agente respeta), reviso los diffs, corro las verificaciones y respondo por lo que se publica. No escribí todo el código a mano y no digo que lo hice.
+Soy dueño del producto, la arquitectura, la sincronización, el Worker, la app, el sitio y la ficha de tienda. Un agente de código escribió parte del código. Yo especifico el trabajo, fijo las restricciones (el repo tiene archivos de instrucciones y reglas de lint que el agente respeta), reviso los diffs, corro las verificaciones y respondo por lo que se publica. El código es privado por ahora; con gusto lo recorro en una llamada.

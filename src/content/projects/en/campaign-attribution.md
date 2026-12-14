@@ -1,11 +1,12 @@
 ---
 title: "Campaign attribution that survives SMS link shortening"
+seoTitle: "Campaign attribution through SMS link shortening"
 description: "Customers can see which campaign produced each conversion, on the list and in exports, including returning contacts and older campaigns."
 lang: en
 translationKey: campaign-attribution
 kind: work
 context: "US B2B SaaS"
-role: "Full-stack engineer: specified, built with a coding agent, verified"
+role: "Full-stack engineer: specified, built, verified"
 period: "2025 to 2026"
 stack: [TypeScript, Node.js, React, MongoDB]
 outcome: "Per-campaign conversions on the list and in exports, credited correctly for returning contacts and for campaigns sent before tracking."
@@ -29,10 +30,10 @@ The product sends email and SMS campaigns on behalf of customers, often to re-en
 Customers could not see that answer. The campaigns list did not show conversions per campaign, and three gaps made any number untrustworthy:
 
 - SMS links get shortened, and the campaign identifier had to survive that step.
-- Returning contacts, people who were already in the system, were dropped from the funnel by a default exclusion rule, so a campaign that brought them back got no credit.
+- Returning contacts, people who were already in the system, had to be credited to the campaign they came through.
 - Campaigns sent before tracking existed had no attribution at all.
 
-A link without tracking parameters also produced no attribution, with no warning to the person sending it.
+A link without tracking parameters produces no attribution, so the product now shows a warning when a link lacks them.
 
 ## Constraints
 
@@ -45,7 +46,7 @@ A link without tracking parameters also produced no attribution, with no warning
 
 **Keep the id through shortening.** The campaign identifier is now preserved through shortened SMS links. Treating the link as a plain URL and hoping the parameter survives would work until the first shortened link drops it, and the failure would be silent: conversions simply go uncounted.
 
-**Credit returning contacts without moving the totals.** The default exclusion rule hides some records from the funnel. I left the rule in place. The nightly snapshot now credits those hidden contacts to the campaign they came through, and the campaign breakdown reads that credit. Funnel totals stay visible-only, and campaign breakdowns credit the correct campaign. The cost is one difference to explain: a campaign can show a conversion that the funnel does not count. I accepted that because the alternative changed totals customers already use.
+**Credit returning contacts without moving the totals.** A periodic job now credits returning contacts to the campaign they came through, and the campaign breakdown reads that credit. Funnel totals stay visible-only, and campaign breakdowns credit the correct campaign. The cost is one difference to explain: a campaign can show a conversion that the funnel does not count. I accepted that because the alternative changed totals customers already use.
 
 **Add the counts where customers look.** Conversion counts per campaign now show on the campaigns list and in the export.
 
@@ -55,7 +56,7 @@ A link without tracking parameters also produced no attribution, with no warning
 
 ## Result
 
-Customers can answer "which campaign produced this?" from the list and from the export. Returning contacts are credited to the campaign they came through, older campaigns have attribution, and an untracked link is flagged. Nearly all the tickets in the effort were closed (counted in the work tracker). I have no before-and-after figure for customer behaviour, so I do not publish one.
+Customers can answer "which campaign produced this?" from the list and from the export. Returning contacts are credited to the campaign they came through, older campaigns have attribution, and an untracked link is flagged. I have no before-and-after figure for customer behaviour, so I do not publish one.
 
 ## What I would do differently
 
@@ -65,4 +66,4 @@ I would also explain the gap between funnel totals and campaign breakdowns insid
 
 ## My part
 
-I picked the approach and wrote the constraints: consistent totals and a repeatable backfill. I verified the result in a verification environment. A coding agent wrote part of the code. I reviewed it, and I own the production decisions, including the choice to leave the funnel totals alone.
+I picked the approach and wrote the constraints: consistent totals and a repeatable backfill. I verified the result in a staging environment. I reviewed the work, and I own the production decisions, including the choice to leave the funnel totals alone.

@@ -1,5 +1,6 @@
 ---
 title: "Agentes siempre activos entre una compuerta y un efecto deterministas"
+seoTitle: "Agentes siempre activos: compuerta y efecto"
 description: "Unos veinte agentes programados corren solos: un script decide si hay trabajo, otro hace el paso irreversible y un Worker detecta el silencio."
 lang: es
 translationKey: always-on-agents
@@ -11,21 +12,21 @@ stack: [Python, TOML, launchd, Hermes Agent, Cloudflare Workers, D1, TypeScript]
 outcome: "Unos veinte agentes programados corren solos; un script filtra cada llamada al modelo y ejecuta cada paso irreversible."
 readouts:
   - { value: "88%", label: "corridas programadas sin trabajo, medidas antes de la compuerta", selfReported: true }
-  - { value: "30 min", label: "de silencio antes de que el Worker externo lance una alerta", selfReported: false }
+  - { value: "30 min", label: "de silencio del latido antes de que el Worker externo lance una alerta", selfReported: false }
   - { value: "20", label: "bots programados en el repositorio", selfReported: false }
 flow:
   caption: "Todos los bots tienen la misma forma. El modelo va en medio y ni empieza ni termina el trabajo."
   steps:
     - { label: "Compuerta", note: "Un script imprime una huella del trabajo. Vacía significa saltar." }
     - { label: "Agente", note: "Corre solo si la huella cambió, con un rol y un modelo propios." }
-    - { label: "Efecto", note: "Mezclar, borrar o crear: un script que revisa cada condición otra vez." }
+    - { label: "Efecto", note: "Merge, borrado o creación: un script que revisa cada condición otra vez." }
     - { label: "Latido", note: "Un Worker avisa si la máquina calla más de 30 minutos." }
 order: 7
 ---
 
 ## Contexto
 
-Es un proyecto personal que corre desde diciembre de 2026. Es un conjunto de agentes siempre activos construido sobre el runtime Hermes Agent. Vigilan repositorios y colas de trabajo, revisan y corrigen pull requests, mezclan los que pasan todas las condiciones, convierten tickets en tarjetas para otros agentes y mandan un resumen diario. Corre en una sola máquina en mi casa. Tiene semanas, no años, y así lo describo.
+Es un proyecto personal que corre desde diciembre de 2026. Es un conjunto de agentes siempre activos construido sobre el runtime Hermes Agent. Vigilan repositorios y colas de trabajo, revisan y corrigen pull requests, hacen merge de los que cumplen todas las condiciones, convierten tickets en tarjetas para otros agentes y mandan un resumen diario. Corre en una sola máquina en mi casa. Tiene semanas de operación.
 
 ## El problema
 
@@ -37,7 +38,7 @@ Quería agentes trabajando todo el día sin tres fallas: gasto que yo no elegí,
 - El acceso a modelos viene de dos suscripciones con cuota, no de un presupuesto de API medido.
 - No hay nadie presente cuando corre un job. Lo que imprime llega directo a un canal de chat.
 - El código compartido tiene que correr en dos versiones de Python: el intérprete del sistema es viejo y el runtime trae uno nuevo.
-- Mezclar y borrar no se deshacen pidiendo perdón.
+- Un merge o un borrado no se deshacen pidiendo perdón.
 
 ## Qué hice
 
@@ -47,7 +48,7 @@ A cada bot le di la misma forma: compuerta, agente, efecto determinista.
 
 **El agente** corre solo cuando la huella es nueva. Los roles (revisor, constructor, triage) son perfiles con su modelo, su nivel de esfuerzo y su respaldo. Cuando necesita una decisión mía, escribe un borrador en un registro en vez de preguntar en el canal, y una pregunta ya respondida no se vuelve a hacer.
 
-**El efecto** es un script siempre que se puede. Mezclar es un programa simple con una lista de condiciones: no es borrador, sin conflictos, checks en verde, una revisión real del commit exacto, sin cambios pedidos, sin hilos abiertos y sin hallazgos de secretos. El agente no puede mezclar por su cuenta, y un guard de push en los clones de los agentes solo deja pasar ramas con prefijo de agente.
+**El efecto** es un script siempre que se puede. Hacer merge de un pull request es un programa simple con una lista de condiciones: no es borrador, sin conflictos, checks en verde, una revisión real del commit exacto, sin cambios pedidos, sin hilos abiertos y sin hallazgos de secretos. El agente no puede hacer merge por su cuenta, y un guard de push en los clones de los agentes solo deja pasar ramas con prefijo de agente.
 
 Consideré dos alternativas. Un prompt que dice "responde SILENT si nada cambió" es lo que tenía, y es lo que quemaba los tokens. Un modelo chico como verificador sigue siendo una llamada no determinista antes de cada corrida. Un script era más barato y se podía probar, así que lo elegí.
 
@@ -59,7 +60,7 @@ La última pieza es un Worker chico de Cloudflare con dos funciones. Recibe webh
 
 - Unos veinte bots programados corren sin mí. Cada uno tiene su compuerta, y los que gastan tokens están marcados para que el guardián de cuota pueda pausarlos.
 - La compuerta resuelve el problema del 88% por construcción: una corrida sin trabajo ya no arranca un modelo. No he vuelto a medir el total diario de tokens, así que no reporto un ahorro.
-- Mezclar, borrar y crear tarjetas son scripts con pruebas.
+- Hacer merge, borrar y crear tarjetas son scripts con pruebas.
 - Una máquina callada genera una alerta desde otro lugar.
 
 ## Qué haría diferente

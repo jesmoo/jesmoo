@@ -8,7 +8,7 @@ tags: [databases, performance, mongodb, search]
 caseStudy: en/largest-tenants-timeouts
 ---
 
-A "contains" filter took about 15 seconds on our largest accounts because it was an unanchored regular expression, and a database cannot use an ordinary index to answer one. It reads every document and tests each. I moved those predicates to wildcard queries on a search index, kept the old path as an all-or-nothing fallback, and the same requests dropped to about 235 ms with identical results (my own measurement).
+A "contains" filter took about 15 seconds on the largest accounts of a multi-tenant system because it was an unanchored regular expression, and a database cannot use an ordinary index to answer one. It reads every document and tests each. I moved those predicates to wildcard queries on a search index, kept the old path as an all-or-nothing fallback, and the same requests dropped to about 235 ms with identical results. The 235 ms figure is my own before/after measurement of the same list and count requests.
 
 ## What the database was doing
 
@@ -33,7 +33,7 @@ const plan = await db.contacts
 // plan.executionStats.nReturned
 ```
 
-If `totalDocsExamined` is huge and `nReturned` is small, you are paying for a scan. The `accountId` equality narrows the work to one account, which is why small accounts were fine. On an account with hundreds of thousands of records, narrowing to the account is not narrowing at all.
+If `totalDocsExamined` is huge and `nReturned` is small, you are paying for a scan. The `accountId` equality narrows the work to one account, which is why small accounts were fine. On a very large account, narrowing to the account is not narrowing at all.
 
 ## Other options, and why they fit worse
 
@@ -69,7 +69,7 @@ Three properties follow from that shape.
 
 1. **Results stay identical by construction.** One request is answered by one engine.
 2. **A failure of the new path costs speed, not correctness.** The customer gets the old behavior.
-3. **The fallback is observable.** If the new path starts failing for a class of filters, a counter shows it. A fallback nobody can see is a regression you find from a support ticket.
+3. **The fallback is observable.** If the new path starts failing for a class of filters, a counter shows it.
 
 `canServeEntirelyFromSearch` is deliberately conservative. A predicate shape it does not know about makes it return false. Growing the set of supported shapes is a safe, incremental change. Shrinking a wrongly broad set after customers depend on it is not.
 
@@ -81,4 +81,4 @@ Three properties follow from that shape.
 
 The equivalence comparison should be a test, not a script run by hand: one that runs in CI against a seeded account, failing on any difference. A manual check proves the code was right on the day you ran it. A test keeps proving it.
 
-I also left the user-facing symptom for later. While the filter was slow, a timeout showed as "0 results", which is worse than being slow because it looks like an answer. That deserved a fix in the first change, not the last. The full story, including how custom-attribute filters were made safe and why the first index change shipped doing nothing, is in the case study: [Fixing timeouts on the largest accounts of a B2B SaaS](/work/largest-tenants-timeouts/).
+A timeout that shows as "0 results" is more confusing than being slow, because it looks like an answer. I would fix that in the first change, not the last. The full story, including how custom-attribute filters were made safe and why the first index change shipped doing nothing, is in the case study: [Fixing timeouts on the largest accounts of a B2B SaaS](/work/largest-tenants-timeouts/).

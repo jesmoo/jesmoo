@@ -11,6 +11,8 @@ const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string().max(80),
+    /** Shorter <title> for search results when title + suffix would pass 60 characters. */
+    seoTitle: z.string().max(48).optional(),
     description: z.string().max(160),
     lang,
     translationKey: z.string(),
@@ -38,6 +40,7 @@ const posts = defineCollection({
   loader: glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string().max(80),
+    seoTitle: z.string().max(48).optional(),
     description: z.string().max(160),
     lang,
     translationKey: z.string(),
@@ -69,6 +72,7 @@ const pages = defineCollection({
   loader: glob({ base: './src/content/pages', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string().max(70),
+    seoTitle: z.string().max(48).optional(),
     description: z.string().max(160),
     lang,
     translationKey: z.string(),

@@ -107,7 +107,7 @@ The same Worker also relays code-host webhooks. It verifies the signature, store
 
 I would write the gate first for every new bot. My first version of the pattern was a prompt, and the gate only arrived after I measured the waste.
 
-I would make the Worker refuse to start without its alert destination. In my first version the dead-man switch recorded a missing heartbeat but could not tell me until I set a secret, which means it looked finished and was not.
+I would make the Worker refuse to start without its alert destination. In my first version the dead-man switch recorded a missing heartbeat but could not tell me until I set a secret.
 
 And I would not use text as a contract between the agent and the scheduler. The runtime replaced my "nothing to report" marker with a notice on one code path, and three of those notices reached the alert channel before I mapped them back. A structured exit status would have avoided it.
 

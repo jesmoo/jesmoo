@@ -1,5 +1,6 @@
 ---
 title: "Always-on agents between a deterministic gate and a deterministic effect"
+seoTitle: "Always-on agents: gate and effect"
 description: "About twenty scheduled agents run unattended: a script decides if there is work, a script does the irreversible step, and a Worker notices silence."
 lang: en
 translationKey: always-on-agents
@@ -11,7 +12,7 @@ stack: [Python, TOML, launchd, Hermes Agent, Cloudflare Workers, D1, TypeScript]
 outcome: "About twenty scheduled agents run unattended; a script gates every model call and performs every irreversible step."
 readouts:
   - { value: "88%", label: "scheduled agent runs that found no work, measured before gating", selfReported: true }
-  - { value: "30 min", label: "silence before the off-machine Worker raises an alert", selfReported: false }
+  - { value: "30 min", label: "of heartbeat silence before the off-machine Worker raises an alert", selfReported: false }
   - { value: "20", label: "scheduled bots in the repository", selfReported: false }
 flow:
   caption: "Every bot has the same shape. The model sits in the middle and neither starts nor finishes the work."
@@ -25,7 +26,7 @@ order: 7
 
 ## Context
 
-This is a personal project, running since December 2026. It is a set of always-on agents built on the Hermes Agent runtime. They watch repositories and work queues, review and fix pull requests, merge the ones that pass every check, turn tickets into cards for other agents, and send one daily digest. It runs on a single machine at home. It is weeks old, not years, and I describe it that way.
+This is a personal project, running since December 2026. It is a set of always-on agents built on the Hermes Agent runtime. They watch repositories and work queues, review and fix pull requests, merge the ones that pass every check, turn tickets into cards for other agents, and send one daily digest. It runs on a single machine at home. It is weeks old.
 
 ## The problem
 

@@ -32,15 +32,15 @@ const es: Dict = {
     intro:
       'Soy Jesús Moo, ingeniero full-stack senior con enfoque en backend, en Guadalajara, México. Desde hace más de cinco años construyo productos SaaS, fintech y de datos con TypeScript, Node.js, React, PostgreSQL y MongoDB.',
     introNow:
-      'Últimamente he hecho rápidas las consultas de las cuentas más grandes, he logrado que el consentimiento de mensajes falle de forma segura y he eliminado un motor legacy en cuanto salió su reemplazo.',
+      'Últimamente bajé las queries de lista y conteo de las cuentas más grandes de unos 15 s a 235 ms, diseñé un modelo de opt-out de SMS que se respeta por número de teléfono y eliminé un motor legacy en cuanto salió su reemplazo.',
     readouts: [
-      { value: '15 s → 235 ms', label: 'consultas de listado y conteo en las cuentas más grandes', selfReported: true },
-      { value: '200+', label: 'pull requests integrados en unos seis meses', selfReported: false },
+      { value: '15 s → 235 ms', label: 'queries de lista y conteo en las cuentas más grandes', selfReported: true },
       { value: '2 sem → 1 día', label: 'ciclo de release al automatizar los deploys', selfReported: true },
+      { value: '5+ años', label: 'construyendo productos SaaS, fintech y de datos', selfReported: false },
     ],
-    readoutsNote: 'Las cifras salen de mis propias mediciones y conteos. Cada caso de estudio explica cómo.',
+    readoutsNote: 'Las cifras marcadas con asterisco son mediciones propias.',
     open: 'Abierto a puestos senior full-stack y backend, remoto.',
-    fit: ['Guadalajara, México', 'UTC−6, empata con horario de EE. UU.', 'Remoto', 'Español e inglés'],
+    fit: ['Guadalajara, México', 'UTC−6, traslape con el horario de EE. UU.', 'Remoto', 'Español e inglés'],
     ctaEmail: 'Escríbeme',
     ctaCv: 'Descargar CV',
     selectedWork: 'Trabajo destacado',
@@ -74,6 +74,7 @@ const es: Dict = {
     title: 'Trabajo',
     description: 'Casos de estudio: rendimiento de consultas a escala, consentimiento de mensajes, atribución, eliminación de legacy y proyectos personales.',
     intro: 'Cada caso explica el problema, las restricciones, lo que decidí y lo que cambiaría. Omito a propósito los nombres de empresas y clientes.',
+    source: 'El código de este sitio es público en GitHub.',
     workHeading: 'En el trabajo',
     personalHeading: 'Proyectos personales',
     context: 'Contexto',
@@ -114,7 +115,7 @@ const es: Dict = {
   cv: {
     title: 'CV',
     description: 'Descarga el CV de Jesús Moo, ingeniero full-stack y backend.',
-    lead: 'Un PDF de una página con los mismos datos que este sitio.',
+    lead: 'Un PDF con los mismos datos que este sitio.',
     en: 'CV en inglés (PDF)',
     es: 'CV en español (PDF)',
   },

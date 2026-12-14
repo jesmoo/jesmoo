@@ -1,6 +1,6 @@
 ---
 title: "Privacidad"
-description: "Este sitio no establece cookies propias y no tiene formularios. Usa Cloudflare Web Analytics. El texto es CC BY 4.0 y el código es MIT."
+description: "Este sitio no usa cookies propias y no tiene formularios. Usa Cloudflare Web Analytics. El texto es CC BY 4.0 y el código es MIT."
 lang: es
 translationKey: privacy
 updated: 2026-12-13
@@ -9,7 +9,7 @@ updated: 2026-12-13
 
 ## Cookies y formularios
 
-Este sitio no establece cookies propias. No tiene formularios y no te pide nada.
+Este sitio no usa cookies propias. No tiene formularios ni te pide datos.
 
 ## Analítica
 
@@ -17,7 +17,7 @@ El sitio usa Cloudflare Web Analytics. Cloudflare lo describe como analítica qu
 
 ## Correo
 
-La dirección hello@jesmoo.com es un alias. Reenvía a mi bandeja personal y leo lo que envíes ahí.
+La dirección hello@jesmoo.com es un alias. Llega directo a mí y leo lo que me escribas ahí.
 
 ## Licencias
 

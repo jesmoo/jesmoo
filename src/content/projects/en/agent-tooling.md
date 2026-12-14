@@ -1,5 +1,6 @@
 ---
 title: "Agent tooling: a delegation chain and a deliberation CLI"
+seoTitle: "Agent tooling: delegation and deliberation"
 description: "Two personal tools: an MCP server that routes spec-given code units to CLI providers without starving a real-time app, and a CLI that red-teams plans."
 lang: en
 translationKey: agent-tooling

@@ -1,5 +1,6 @@
 ---
 title: "Herramientas para agentes: una cadena de delegación y un CLI de deliberación"
+seoTitle: "Herramientas para agentes de código"
 description: "Dos herramientas propias: un servidor MCP que delega código con spec sin ahogar una app en tiempo real, y un CLI que somete planes a red team."
 lang: es
 translationKey: agent-tooling
@@ -11,14 +12,14 @@ stack: [TypeScript, Node.js, MCP, llama.cpp, pnpm, Vitest]
 outcome: "Delegación que se niega a tocar una GPU compartida cuando una app en tiempo real la necesita, y un CLI donde los modelos atacan planes."
 readouts:
   - { value: "1.6 s vs 4.4 s", label: "tiempo al primer token con prefill de 8K, batch 512 vs 2048", selfReported: true }
-  - { value: "235 unit tests", label: "en el workspace de delegación, sin red ni modelo, unos 0.6 s", selfReported: false }
-  - { value: "145 archivos", label: "de test en el CLI de deliberación, ninguno llama a un modelo real", selfReported: false }
+  - { value: "235 unit tests", label: "del workspace de delegación, sin red ni modelo, unos 0.6 s", selfReported: false }
+  - { value: "145 archivos de test", label: "en el CLI de deliberación, ninguno llama a un modelo real", selfReported: false }
 flow:
   caption: "Una unidad delegada, de la spec a un reporte corto (simplificado)."
   steps:
     - { label: "Spec", note: "Un archivo, cada import, códigos de error, qué no agregar, lista de tests" }
-    - { label: "Admisión", note: "El rung local se niega mientras la app en tiempo real captura" }
-    - { label: "Cadena de proveedores", note: "Un intento por rung; un rechazo omitible pasa al siguiente" }
+    - { label: "Admisión", note: "El eslabón local se niega mientras la app en tiempo real captura" }
+    - { label: "Cadena de proveedores", note: "Un intento por eslabón; un rechazo omitible pasa al siguiente" }
     - { label: "Checks", note: "tsc y eslint con la configuración del repo cliente" }
     - { label: "Reporte", note: "Máximo 1000 caracteres, más el comando git diff exacto" }
 order: 6
@@ -45,9 +46,9 @@ El CLI de deliberación atacaba otro problema. Un solo modelo que responde una d
 
 ## Qué hice
 
-**Admission control en lugar de afinar.** Primero intenté volver seguro el compartir afinando el tamaño de batch. Con batch 512, el tiempo al primer token de la petición en tiempo real bajo un prefill concurrente de 8K fue de 1.6 s en p50, contra 4.4 s con batch 2048. Mejor, pero todavía lejos. Incluso un segundo cliente que solo hacía decode subía el p95 de la primera frase a 649-735 ms contra un presupuesto de 600 ms. Así que dejé de afinar y hice que el trabajo por lotes se negara. La app en tiempo real escribe un archivo de estado pequeño con un heartbeat. El rung local de la cadena se niega mientras está fresco y activo, y lo relee cada 2 s durante una generación para poder abortar. Los rungs en la nube no se bloquean: nunca tocan la GPU. Un post explica el contrato.
+**Admission control en lugar de afinar.** Primero intenté volver seguro el compartir afinando el tamaño de batch. Con batch 512, el tiempo al primer token de la petición en tiempo real bajo un prefill concurrente de 8K fue de 1.6 s en p50, contra 4.4 s con batch 2048. Mejor, pero todavía lejos. Incluso un segundo cliente que solo hacía decode subía el p95 de la primera frase a 649-735 ms contra un presupuesto de 600 ms. Así que dejé de afinar y hice que el trabajo por lotes se negara. La app en tiempo real escribe un archivo de estado pequeño con un heartbeat. El eslabón local de la cadena se niega mientras está fresco y activo, y lo relee cada 2 s durante una generación para poder abortar. Los eslabones en la nube no se bloquean: nunca tocan la GPU. Un post explica el contrato.
 
-**Cadena de proveedores con un intento por rung.** Un rechazo que se puede omitir (una cuota, un error del proveedor, una GPU ocupada) pasa la unidad al siguiente rung y queda nombrado en el reporte. Si todos se niegan, la sesión principal escribe el archivo. Descarté un proxy delante del cliente principal (reutilizaría el token de login de la suscripción) y cambiar de modelo a media sesión (deja un chat, no un agente).
+**Cadena de proveedores con un intento por eslabón.** Un rechazo que se puede omitir (una cuota, un error del proveedor, una GPU ocupada) pasa la unidad al siguiente eslabón y queda nombrado en el reporte. Si todos se niegan, la sesión principal escribe el archivo. Descarté un proxy delante del cliente principal (reutilizaría el token de login de la suscripción) y cambiar de modelo a media sesión (deja un chat, no un agente).
 
 **Verificación dentro de la herramienta.** El servidor escribe el archivo, corre el type checker y el linter con las configuraciones del repo cliente y devuelve un reporte corto que termina con el comando `git diff` exacto. Un archivo escrito por otro modelo no aparece en la vista de diff del editor, así que sin eso nada invitaría a revisarlo. Los checks prueban que compila, no que esté bien, por eso cada unidad delegable trae su lista de tests.
 
@@ -61,7 +62,7 @@ No he medido si la delegación ahorra tokens de suscripción. Esa fase tiene un 
 
 ## Qué haría diferente
 
-Construí la capa de delegación antes de medir el ahorro para el que existe. La medición de tokens debió correr en paralelo desde la primera semana. También habría dejado menos rungs: dos de los tres terminaron alcanzables solo con un pin explícito.
+Construí la capa de delegación antes de medir el ahorro para el que existe. La medición de tokens debió correr en paralelo desde la primera semana. También habría dejado menos eslabones: dos de los tres terminaron alcanzables solo con un pin explícito.
 
 Para el CLI de deliberación revisaría si los veredictos del árbitro superan a la decisión primaria. Creo que sí porque las auditorías se leen bien, y eso no es evidencia.
 

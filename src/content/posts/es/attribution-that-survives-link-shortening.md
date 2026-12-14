@@ -1,5 +1,6 @@
 ---
 title: "Atribución que sobrevive al acortador de links"
+seoTitle: "Atribución que sobrevive al acortador de SMS"
 description: "La atribución de campañas se rompe en tres lugares: links acortados, contactos que regresan y campañas previas al tracking. Cómo manejé cada uno."
 lang: es
 translationKey: attribution-that-survives-link-shortening
@@ -10,7 +11,7 @@ caseStudy: es/campaign-attribution
 
 La atribución falla en tres lugares predecibles: el link se acorta y pierde el id de campaña, un contacto que regresa queda fuera del conteo, y la campaña se envió antes de que existiera el tracking. Arregla cada uno por separado y deja intactos los totales que los clientes ya usan.
 
-Trabajé los tres en un producto de mensajería que envía campañas de email y SMS para sus clientes. El caso de estudio tiene la versión corta: [Atribución de campañas que sobrevive al acortador de links SMS](/es/work/campaign-attribution/). Este post es el cómo.
+Trabajé los tres en un producto de mensajería que envía campañas de email y SMS para sus clientes. El caso de estudio tiene la versión corta: [Atribución de campañas que sobrevive al acortador de links SMS](/es/work/campaign-attribution/). Esta entrada es el cómo.
 
 ## Falla 1: el link acortado
 
@@ -44,16 +45,16 @@ Esta es la prueba que hay que escribir primero.
 
 ## Falla 2: el contacto que regresa
 
-Una campaña para reactivar contactos existentes trae un problema de fábrica. Las personas a las que llega ya están en el sistema, y una regla común dice que los registros que ya existen no cuentan como nuevos. Si tu funnel aplica esa regla, una campaña que hizo regresar a alguien no recibe crédito.
+Una campaña para reactivar contactos existentes trae un problema de fábrica. Las personas a las que llega ya están en el sistema, así que un funnel que cuenta registros nuevos no acredita a la campaña que las hizo regresar.
 
-El arreglo tentador es quitar la regla. No lo hagas. Las pantallas existentes cuentan solo registros visibles, y los clientes comparan esos totales entre pantallas. Si cambias la definición, se mueven todos los números en los que confían.
+El arreglo tentador es cambiar cómo cuenta el funnel. No lo hagas. Las pantallas existentes cuentan solo registros visibles, y los clientes comparan esos totales entre pantallas. Si cambias la definición, se mueven todos los números en los que confían.
 
 Lo mejor es separar dos preguntas:
 
 - Los totales del funnel responden "¿cuántos registros visibles hay en cada etapa?". Siguen contando solo lo visible.
-- Los desgloses por campaña responden "¿por qué campaña llegó esta persona?". Acreditan a los contactos que regresan y que el funnel oculta.
+- Los desgloses por campaña responden "¿por qué campaña llegó esta persona?". Acreditan a los contactos que regresan a la campaña por la que llegaron.
 
-El snapshot nocturno hace el crédito, de modo que el desglose lee un crédito guardado en lugar de recalcularlo en cada request. El costo es una diferencia que tienes que explicar: una campaña puede mostrar una conversión que el funnel no cuenta. Creo que es el trade-off correcto, porque los dos números responden preguntas distintas. Sigue siendo un costo, y el producto debería explicarlo donde aparecen los números.
+Un proceso periódico hace el crédito, de modo que el desglose lee un crédito guardado en lugar de recalcularlo en cada request. El costo es una diferencia que tienes que explicar: una campaña puede mostrar una conversión que el funnel no cuenta. Creo que es el trade-off correcto, porque los dos números responden preguntas distintas. Sigue siendo un costo, y el producto debería explicarlo donde aparecen los números.
 
 Un esbozo de la forma:
 
@@ -62,7 +63,7 @@ Un esbozo de la forma:
 const funnelTotal = events.filter(e => e.visible).length;
 
 const byCampaign = groupBy(
-  events, // incluye los registros que el funnel oculta
+  events, // incluye a los contactos que regresan
   e => e.campaignId,
 );
 ```
@@ -73,7 +74,7 @@ Las campañas viejas no tienen atribución porque nada la registró. No las pued
 
 Eso es un backfill, y un backfill toca datos de producción, así que lo sujeto siempre a las mismas reglas:
 
-- Dry-run por defecto. La corrida real necesita una bandera de confirmación explícita.
+- Dry run por defecto. La corrida real necesita una bandera de confirmación explícita.
 - Aditivo. Escribe crédito nuevo y nunca reescribe registros existentes.
 - Seguro de repetir. Correrlo dos veces deja el mismo estado que correrlo una.
 
@@ -87,7 +88,7 @@ El dry run es lo que la gente se salta. También es lo que permite que alguien r
 
 ## La advertencia que atrapa el resto
 
-Nada de esto sirve si una campaña sale con un link sin parámetros de tracking. La campaña se envía, llegan las conversiones y la atribución está vacía. Agregué una advertencia para ese caso, para que el hueco se vea mientras todavía se puede corregir. Una verificación al momento del envío cuesta poco. El mismo hueco descubierto una semana después, en un reporte, es una campaña perdida.
+Nada de esto sirve si una campaña sale con un link sin parámetros de tracking. El producto ahora muestra una advertencia en ese caso, al momento del envío, cuando el link todavía se puede corregir.
 
 ## Qué haría diferente
 
@@ -95,6 +96,6 @@ Escribir la prueba del acortador antes que cualquier parte del arreglo. El ident
 
 Tampoco medí el comportamiento de los clientes antes y después, así que no afirmo nada al respecto. Lo que sí puedo decir es más acotado: los clientes ahora ven qué campaña produjo una conversión, en la lista y en el export, y los totales que ya usaban no se movieron.
 
-Sobre el proceso: yo especifiqué las restricciones, revisé y verifiqué el trabajo, y un agente de código escribió parte del código. Las decisiones sobre qué acreditar, qué dejar intacto y cómo correr el backfill fueron mías y respondo por ellas.
+Yo especifiqué las restricciones y verifiqué el trabajo. Las decisiones sobre qué acreditar, qué dejar intacto y cómo correr el backfill fueron mías.
 
 Para el recuento completo, consulta el [caso de estudio](/es/work/campaign-attribution/).

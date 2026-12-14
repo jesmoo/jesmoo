@@ -1,5 +1,6 @@
 ---
 title: "Lo que un modelo de codificación cerebral no te dice de tu video"
+seoTitle: "Lo que un modelo cerebral no dice de tu video"
 description: "Un modelo de codificación cerebral predice una respuesta cortical promedio, no atención, emoción ni vistas. Cómo armé una herramienta alrededor de ese límite."
 lang: es
 translationKey: what-a-brain-encoding-model-cannot-tell-you
@@ -75,6 +76,6 @@ El ejemplo es ilustrativo, no es salida de un guion real.
 
 Escribiría el plan de análisis del experimento de validación antes que cualquier parte del arnés. Construí primero la herramienta y después el experimento. El caché todavía no está ligado a la revisión del modelo, así que una actualización del modelo exige recalcular a mano con una bandera de fuerza. Lo documenté en vez de arreglarlo.
 
-También trataría antes el revisor de guiones como un proyecto aparte. Comparte repositorio y borde con el código del modelo, y los dos tienen problemas de honestidad distintos. El revisor se juzga por las citas de un revisor humano. El modelo se juzga por si su salida predice algo. Ponerlos bajo un mismo nombre hace más fácil que un lector los confunda.
+También trataría antes el revisor de guiones como un proyecto aparte. Comparte repositorio y punto de entrada con el código del modelo, y los dos tienen problemas de honestidad distintos. El revisor se juzga por las citas de un revisor humano. El modelo se juzga por si su salida predice algo. Ponerlos bajo un mismo nombre hace más fácil que un lector los confunda.
 
 El detalle de la arquitectura, el control de admisión y las rondas de revisión está en el caso de estudio: [NeuroReel](/es/work/neuroreel/).

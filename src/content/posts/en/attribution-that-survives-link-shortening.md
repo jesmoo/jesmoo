@@ -44,16 +44,16 @@ This is the test to write first.
 
 ## Break 2: the returning contact
 
-A campaign to re-engage existing contacts has a built-in problem. The people it reaches are already in the system, and a common rule says records that already exist do not count as new. If your funnel applies that rule, a campaign that brought someone back gets no credit.
+A campaign to re-engage existing contacts has a built-in problem. The people it reaches are already in the system, so a funnel that counts new records does not credit the campaign that brought them back.
 
-The tempting fix is to remove the rule. Don't. Existing screens count visible records only, and customers compare those totals across screens. Change the definition and every number they trust moves.
+The tempting fix is to change how the funnel counts. Don't. Existing screens count visible records only, and customers compare those totals across screens. Change the definition and every number they trust moves.
 
 The better move is to separate two questions:
 
 - Funnel totals answer "how many visible records are at each stage?" They stay visible-only.
-- Campaign breakdowns answer "which campaign did this person come through?" They credit returning contacts that the funnel hides.
+- Campaign breakdowns answer "which campaign did this person come through?" They credit returning contacts to the campaign they came through.
 
-The nightly snapshot does the crediting, so the breakdown reads a stored credit instead of recomputing it per request. The cost is one difference you have to explain: a campaign can show a conversion that the funnel does not count. I think that is the right trade, because the two numbers answer different questions. It is still a cost, and the product should explain it where the numbers appear.
+A periodic job does the crediting, so the breakdown reads a stored credit instead of recomputing it per request. The cost is one difference you have to explain: a campaign can show a conversion that the funnel does not count. I think that is the right trade, because the two numbers answer different questions. It is still a cost, and the product should explain it where the numbers appear.
 
 A sketch of the shape:
 
@@ -62,7 +62,7 @@ A sketch of the shape:
 const funnelTotal = events.filter(e => e.visible).length;
 
 const byCampaign = groupBy(
-  events, // includes records the funnel hides
+  events, // includes returning contacts
   e => e.campaignId,
 );
 ```
@@ -87,7 +87,7 @@ The dry run is the part people skip. It is also the part that lets someone revie
 
 ## The warning that catches the rest
 
-None of this helps if a campaign goes out with a link that has no tracking parameters. The campaign sends, the conversions arrive, and the attribution is empty. I added a warning for that case so the gap is visible while it can still be fixed. A check at the moment of sending costs little. The same gap found a week later, in a report, is a lost campaign.
+None of this helps if a campaign goes out with a link that has no tracking parameters. The product now shows a warning in that case, at the moment of sending, while the link can still be fixed.
 
 ## What I would do differently
 
@@ -95,6 +95,6 @@ Write the shortener test before any of the fix. The identifier is the only piece
 
 I also did not measure customer behaviour before and after, so I make no claim about it. What I can say is narrower: customers can now see which campaign produced a conversion, on the list and in the export, and the totals they already used did not move.
 
-On the process: I specified the constraints, reviewed and verified the work, and a coding agent wrote part of the code. The decisions about what to credit, what to leave alone and how to run the backfill were mine to make and mine to own.
+I specified the constraints and verified the work. The decisions about what to credit, what to leave alone and how to run the backfill were mine.
 
 For the full write-up, see the [case study](/work/campaign-attribution/).

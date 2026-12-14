@@ -1,5 +1,6 @@
 ---
 title: "Especificar, restringir, revisar, verificar: trabajar con un agente de código"
+seoTitle: "Especificar, restringir, revisar, verificar"
 description: "Cómo trabajo con agentes de código: spec escrita, restricciones explícitas, revisión del diff y checks que defino antes, más un bug que pasó los checks."
 lang: es
 translationKey: specify-constrain-review-verify
@@ -8,9 +9,9 @@ tags: [ai, workflow, testing, code-review]
 caseStudy: es/agent-tooling
 ---
 
-Trabajo con agentes de código en cuatro pasos: escribo la spec, escribo las restricciones, leo el diff y corro checks que definí antes de que el agente empezara. Un agente de código escribió parte del código que entrego, y yo soy dueño de las decisiones de producción que contiene. Ese código no lo escribí a mano y no voy a presentarlo como si lo hubiera hecho.
+Trabajo con agentes de código en cuatro pasos: escribo la spec, escribo las restricciones, leo el diff y corro checks que definí antes de que el agente empezara. Un agente de código escribió parte del código que entrego, y yo soy dueño de las decisiones de producción que contiene.
 
-No hago ninguna afirmación de productividad aquí. No he medido una, y desconfío de las que leo.
+No hago ninguna afirmación de productividad aquí; no he medido una.
 
 ## Especificar
 
@@ -35,7 +36,7 @@ La lista de tests es parte de la spec, no un añadido. Una unidad sin una lista 
 Las restricciones son las decisiones que no quiero que tome el agente. En trabajo de producción han sido siempre las mismas pocas cosas:
 
 - Un comportamiento nuevo sale detrás de un flag, y el default se declara en el resumen.
-- Una migración de datos es dry-run por defecto, aditiva y segura de correr dos veces.
+- Una migración de datos es dry run por defecto, aditiva y segura de correr dos veces.
 - Un cambio riesgoso lleva una línea "Risk" en el resumen que dice qué podría salir mal.
 - Un seguimiento queda escrito como ticket en lugar de olvidarse.
 
@@ -45,7 +46,7 @@ En mi propio tooling las restricciones son más estrictas y están escritas dond
 
 Leo el diff. Suena obvio, y mi propia herramienta tuvo que cambiar para que fuera cierto. Cuando otro modelo escribe un archivo mediante una llamada a una herramienta, el archivo nunca aparece en la vista de diff del editor y nada me invita a mirarlo. Por eso cada reporte de la herramienta de delegación termina con el comando `git diff` exacto de lo que escribió. La revisión es un paso que el sistema me entrega, no uno que tengo que acordarme de dar.
 
-En trabajo de producción la revisión tiene una segunda mitad. Corro el cambio en un ambiente de verificación, no solo lo leo. Para cualquier cosa que toque datos, corro el dry run contra producción y leo la lista de lo que cambiaría, registro por registro, antes de la corrida real.
+Un cambio también se corre, no solo se lee. Para cualquier cosa que toque datos hago primero un dry run y leo lo que cambiaría antes de la corrida real.
 
 ## Verificar
 
@@ -76,7 +77,7 @@ También tengo una regla de reintento: un reintento con los diagnósticos citado
 
 ## En el trabajo
 
-El mismo ciclo aplicó al trabajo de producción. Yo elegí qué construir, encontré el problema en producción, escribí las restricciones, y luego revisé y verifiqué en un ambiente de verificación lo que produjo un agente de código en segundo plano. Fui dueño de los seguimientos. Los resúmenes que adjunto a un cambio llevan el default del flag y la línea de riesgo, porque la siguiente persona que los lea puede ser yo dentro de seis meses.
+En el trabajo aplico el mismo ciclo: escribo las restricciones y luego reviso y verifico el resultado antes de que se publique.
 
 ## Qué haría diferente
 

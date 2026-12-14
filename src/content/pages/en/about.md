@@ -20,13 +20,13 @@ I follow four steps, in this order.
 3. **Fix it.** The smallest change that removes the cause.
 4. **Fence it.** An index, a guard, a validator or an alert, so the same problem cannot come back unnoticed.
 
-For example, I took list queries on the largest accounts from about 15 s to 235 ms (a number I measured myself), and the fix included a guard so a filter that would scan too much fails visibly. I also like deleting old systems after a replacement ships: one pull request of mine removed tens of thousands of lines.
+For example, I took list queries on the largest accounts from about 15 s to 235 ms and the fix included a guard so a filter that would scan too much fails visibly. I also like deleting old systems after a replacement ships: one pull request of mine removed a whole legacy engine.
 
-I take risky changes in stages: flags with a stated default, migrations that are dry-run by default, and a risk note on every summary.
+I take risky changes in stages: flags with a stated default, migrations that are dry-run by default, and a short risk note in every PR description.
 
 ## How I work with AI
 
-I use coding agents every day, mainly Claude Code and the Codex CLI. My rule is simple: I specify, constrain, review and verify. A coding agent wrote part of the code, and I own the production decisions. I do not claim to have hand-written what an agent wrote, and I do not claim any multiplier on my output. What I can claim is the part that is mine: choosing what to build, writing the constraints, finding the problems and checking the result.
+I use coding agents every day, mainly Claude Code and the Codex CLI. I write the spec and the constraints, review every diff and run the checks before anything ships. I explain the method in [Specify, constrain, review, verify](/blog/specify-constrain-review-verify/).
 
 ## Where and when
 

@@ -20,7 +20,7 @@ Un `llama-server` (llama.cpp, Metal) corre un modelo mixture-of-experts de 30B, 
 - Una herramienta de delegación que manda unidades de código a una cadena de proveedores, y el último es este modelo local.
 - Una UI web que abro a mano.
 
-El servidor no tiene prioridad de peticiones. Agenda a nivel de batch, así que un segundo cliente que está haciendo prefill de un prompt largo detiene a todos los demás hasta que el prefill termina.
+El servidor no tiene prioridad de peticiones. Planifica a nivel de batch, así que un segundo cliente que está haciendo prefill de un prompt largo detiene a todos los demás hasta que el prefill termina.
 
 ## Lo que medí
 
@@ -74,7 +74,7 @@ No agregué más campos que esos tres: cada uno necesita un lector.
 
 ## Dónde vive la compuerta
 
-La compuerta está solo en el proveedor local. Los proveedores en la nube de la cadena nunca tocan la GPU, así que no se bloquean, y un rechazo del rung local simplemente pasa la unidad al siguiente.
+La compuerta está solo en el proveedor local. Los proveedores en la nube de la cadena nunca tocan la GPU, así que no se bloquean, y un rechazo del eslabón local simplemente pasa la unidad al siguiente.
 
 Corre primero en el pipeline: admisión, luego validación de la entrada, luego "¿el runtime está listo?", luego el chequeo de contexto y al final el caso de uso. Una petición inválida no debe esperar el health check de un servidor, y una rechazada no debe despertar un modelo dormido.
 

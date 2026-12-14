@@ -1,6 +1,7 @@
 ---
 title: "Nunca dejes que el input elija los operadores de la query"
-description: "Haz allowlist de los operadores permitidos, limita el tiempo en el servidor y acepta algunos 400 deliberados. Una práctica que he aplicado en producción."
+seoTitle: "No dejes que el input elija operadores de query"
+description: "Haz allowlist de los operadores permitidos, limita el tiempo en el servidor y acepta algunos 400 deliberados. Práctica general para endpoints de búsqueda."
 lang: es
 translationKey: never-let-input-choose-query-operators
 pubDate: 2026-12-13
@@ -10,7 +11,7 @@ caseStudy: es/largest-tenants-timeouts
 
 Si un endpoint de búsqueda deja que el JSON del cliente se vuelva parte de una query a la base de datos, el cliente elige los operadores, y eso es más poder del que un filtro necesita. Haz allowlist de los operadores y opciones que un cliente puede usar, pon un límite de tiempo en el servidor a cada query, y acepta que endurecer un endpoint existente va a romper a algunos clientes con un 400 deliberado.
 
-Esto es práctica general, y la he aplicado en producción. Los ejemplos de abajo son genéricos y los escribí desde cero para este artículo.
+Esto es práctica general. Los ejemplos de abajo son genéricos y los escribí desde cero para esta entrada.
 
 ## Qué sale mal
 
@@ -30,7 +31,7 @@ La regex no es el problema de fondo. La forma de la query es una decisión del s
 
 ## La práctica, en cuatro partes
 
-**1. Parsea hacia un vocabulario cerrado.** Define los operadores que soporta el endpoint y rechaza todo lo demás en la frontera.
+**1. Parsea hacia un vocabulario cerrado.** Define los operadores que soporta el endpoint y rechaza todo lo demás en el punto de entrada.
 
 ```ts
 // Simplificado. Un conjunto cerrado de operadores por tipo de campo.
@@ -66,7 +67,7 @@ Luego maneja el timeout de forma explícita. Una query que agota el presupuesto 
 
 ## El 400 deliberado
 
-Endurecer un endpoint existente es un cambio incompatible para quien dependía del comportamiento laxo. Algunos de esos clientes usaban esa libertad de forma legítima, una integración de un socio o una herramienta interna. Tienes dos opciones: mantener la ruta laxa viva para siempre, o romperla a propósito y decirlo.
+Endurecer un endpoint existente es un cambio incompatible para quien dependía del comportamiento laxo. Algunos de esos clientes pueden estar usando esa libertad de forma legítima. Tienes dos opciones: mantener la ruta laxa viva para siempre, o romperla a propósito y decirlo.
 
 Yo prefiero romperla a propósito, con tres hábitos:
 
@@ -74,11 +75,9 @@ Yo prefiero romperla a propósito, con tres hábitos:
 - **Documenta el cambio donde lo van a leer.** Ponlo en el changelog y en la descripción del pull request, con la ruta de migración para cada forma rechazada.
 - **Encuentra a los clientes primero.** Busca en el código que controlas y, para clientes externos, revisa los logs de peticiones buscando los operadores que vas a rechazar, para saber a quién le van a empezar a fallar las peticiones.
 
-Un 400 deliberado es barato. Un endpoint explotable no lo es, y un cambio incompatible accidental que nadie anunció es lo peor de ambos mundos.
-
 ## Compromisos que acepto
 
-Una allowlist es menos flexible. Alguien va a pedir un operador que no está, y la respuesta es agregarlo al vocabulario con los límites que necesita, que es más trabajo que dejar pasar el string. Lo acepto. La flexibilidad que el servidor no puede razonar no es una característica.
+Una allowlist es menos flexible. Alguien va a pedir un operador que no está, y la respuesta es agregarlo al vocabulario con los límites que necesita, que es más trabajo que dejar pasar el string. Lo acepto.
 
 El límite de tiempo también puede cortar una query lenta pero legítima. Para un endpoint interactivo ese es el resultado correcto, y el arreglo es un mejor índice o una ruta distinta, no un límite más largo. Cubrí un caso de eso en [Por qué un filtro contains tardaba 15 segundos](/es/blog/why-a-contains-filter-took-15-seconds/).
 

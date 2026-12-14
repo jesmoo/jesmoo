@@ -5,6 +5,7 @@ import Section from '../components/Section.astro';
 import WorkList from '../components/WorkList.astro';
 import { getProjects } from '../lib/content';
 import { t, type Lang } from '../i18n';
+import { SITE } from '../site';
 
 interface Props {
   lang: Lang;
@@ -26,7 +27,9 @@ const graph = [
 ---
 
 <Base lang={lang} title={dict.work.title} description={dict.work.description} ogImage={`/og/${lang}/work.png`} graph={graph}>
-  <PageHeader title={dict.work.title} lead={dict.work.intro} />
+  <PageHeader title={dict.work.title} lead={dict.work.intro}>
+    <p class="mt-3 text-muted"><a href={SITE.repo} rel="noopener">{dict.work.source}</a></p>
+  </PageHeader>
   {
     work.length > 0 && (
       <Section title={dict.work.workHeading} id="at-work">

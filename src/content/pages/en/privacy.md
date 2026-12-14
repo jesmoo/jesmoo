@@ -17,7 +17,7 @@ The site uses Cloudflare Web Analytics. Cloudflare describes it as privacy-first
 
 ## Email
 
-The address hello@jesmoo.com is an alias. It forwards to my own inbox, and I read what you send there.
+The address hello@jesmoo.com is an alias that reaches me directly.
 
 ## Licenses
 

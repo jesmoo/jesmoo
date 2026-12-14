@@ -1,6 +1,6 @@
 ---
 title: "Never let input choose query operators"
-description: "Allowlist the query operators a caller may use, cap server-side time, and accept that some callers will get a deliberate 400. A practice I apply in production."
+description: "Allowlist the query operators a caller may use, cap server-side time, and accept that some callers get a deliberate 400. General practice for search endpoints."
 lang: en
 translationKey: never-let-input-choose-query-operators
 pubDate: 2026-12-13
@@ -10,7 +10,7 @@ caseStudy: en/largest-tenants-timeouts
 
 If a search endpoint lets the caller's JSON become part of a database query, the caller chooses the operators, and that is more power than a filter needs. Allowlist the operators and options a caller may use, put a server-side time limit on every query, and accept that tightening an existing endpoint will break some callers with a deliberate 400.
 
-This is general practice, and I have applied it in production. The examples below are generic and written fresh for this post.
+This is general practice. The examples below are generic and written fresh for this post.
 
 ## What goes wrong
 
@@ -66,7 +66,7 @@ Then handle the timeout explicitly. A query that hits the budget should return a
 
 ## The deliberate 400
 
-Tightening an existing endpoint is a breaking change for anyone who relied on the loose behavior. Some of those callers were using the freedom legitimately, a partner integration or an internal tool. You have two options: keep the loose path alive forever, or break it on purpose and say so.
+Tightening an existing endpoint is a breaking change for anyone who relied on the loose behavior. Some of those callers may be using the freedom legitimately. You have two options: keep the loose path alive forever, or break it on purpose and say so.
 
 I prefer breaking it on purpose, with three habits:
 
@@ -74,11 +74,9 @@ I prefer breaking it on purpose, with three habits:
 - **Document the break where callers will read it.** Put it in the changelog and the pull request description, with the migration path for each rejected form.
 - **Find the callers first.** Search the code you control and, for external callers, check request logs for the operators you are about to reject, so you know whose requests will start failing.
 
-A deliberate 400 is cheap. An exploitable endpoint is not, and an accidental break that nobody announced is the worst of both.
-
 ## Tradeoffs I accept
 
-An allowlist is less flexible. Someone will ask for an operator that is not there, and the answer is to add it to the vocabulary with the bounds it needs, which is more work than letting the string through. I accept that. Flexibility that the server cannot reason about is not a feature.
+An allowlist is less flexible. Someone will ask for an operator that is not there, and the answer is to add it to the vocabulary with the bounds it needs, which is more work than letting the string through. I accept that.
 
 The time limit can also cut off a legitimate slow query. That is the right outcome for an interactive endpoint, and the fix is a better index or a different path, not a longer limit. I covered one case of that in [Why a contains filter took 15 seconds](/blog/why-a-contains-filter-took-15-seconds/).
 

@@ -1,19 +1,20 @@
 ---
 title: "NeuroReel: a research harness that refuses to invent results"
+seoTitle: "NeuroReel: a harness that invents no results"
 description: "A local CLI and MCP server around a brain-encoding model, built so every output says what it is and nothing claims to predict performance."
 lang: en
 translationKey: neuroreel
 kind: personal
 context: "Research prototype"
 role: "Designer and sole developer"
-period: "December 2026"
+period: "Dec 2026"
 stack: [Python, uv, PyTorch, MCP, import-linter, pytest, mypy, ruff]
 order: 8
 outcome: "Working CLI and MCP server with provenance on every prediction and a public, versioned checklist for scripts."
 readouts:
-  - { value: "35-38x real time", label: "video inference on one Apple-silicon laptop (36 GB)", selfReported: true }
+  - { value: "35-38x real time", label: "video inference speed relative to real time, on one Apple-silicon laptop (36 GB)", selfReported: true }
   - { value: "22 findings", label: "first review round: 16 fixed, 2 partly, 4 deferred", selfReported: false }
-  - { value: "6 of 6", label: "defects fixed in the script analyzer review", selfReported: false }
+  - { value: "6 of 6 defects", label: "found in the script analyzer review, all fixed", selfReported: false }
 flow:
   caption: "One application layer behind two edges. Inference passes admission control first."
   steps:
@@ -34,7 +35,7 @@ The question behind it is narrow: does a predicted cortical response add anythin
 
 Tools that score content with "brain" labels are easy to build and hard to defend. The model outputs a vector of 20,484 values per second on a standard cortical surface. It is not a measurement of any person, and it carries no validated link to attention, emotion or retention. A tool that turns those numbers into an "engagement score" is inventing a meaning.
 
-So the engineering problem was not only running a multi-gigabyte multimodal model on a laptop. It was building a tool where the wrong claim is hard to make by accident.
+So the engineering problem was running a multi-gigabyte multimodal model on a laptop and building a tool where the wrong claim is hard to make by accident.
 
 ## Constraints
 
@@ -68,6 +69,6 @@ I would key the prediction cache on the model revision from the start. Today it 
 
 ## My part
 
-I designed the architecture, the guardrails and the rubric, and I made the decisions about licensing, admission and what the tool refuses to say. A coding agent wrote part of the code under my specifications. I specified the units, constrained them with tests and import contracts, reviewed the output and ran the checks myself. I own the decisions, including the ones I got wrong.
+I designed the architecture, the guardrails and the rubric, and I made the decisions about licensing, admission and what the tool refuses to say. A coding agent wrote part of the code under my specifications. I specified the units, constrained them with tests and import contracts, reviewed the output and ran the checks myself. I own the decisions.
 
 The related post is [What a brain-encoding model cannot tell you](/blog/what-a-brain-encoding-model-cannot-tell-you/).

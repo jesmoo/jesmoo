@@ -1,5 +1,6 @@
 ---
 title: "What a brain-encoding model cannot tell you about your video"
+seoTitle: "What a brain model cannot tell about your video"
 description: "A brain-encoding model predicts a population-average cortical response. It does not predict attention, emotion or views. How I built a tool around that limit."
 lang: en
 translationKey: what-a-brain-encoding-model-cannot-tell-you

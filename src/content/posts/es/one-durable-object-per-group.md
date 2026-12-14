@@ -1,5 +1,6 @@
 ---
 title: "Un Durable Object por grupo para sincronización local-first"
+seoTitle: "Un Durable Object por grupo (local-first)"
 description: "Cómo sincroniza Egala los grupos de gastos: un log de ops de solo anexar en un Durable Object por código, un outbox en el teléfono y sus costos."
 lang: es
 translationKey: one-durable-object-per-group

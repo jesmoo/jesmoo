@@ -1,5 +1,6 @@
 ---
 title: "One Durable Object per group for local-first sync"
+seoTitle: "One Durable Object per group (local-first)"
 description: "How Egala syncs shared expense groups: an append-only op log in one Durable Object per invite code, an outbox on the phone, and the trade-offs."
 lang: en
 translationKey: one-durable-object-per-group

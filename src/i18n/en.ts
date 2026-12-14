@@ -30,13 +30,13 @@ const en = {
     intro:
       'I’m Jesús Moo, a senior full-stack engineer who leans backend, based in Guadalajara, Mexico. For more than five years I’ve built SaaS, fintech and data-heavy products with TypeScript, Node.js, React, PostgreSQL and MongoDB.',
     introNow:
-      'Lately I’ve been making queries on the largest customer accounts fast, making messaging consent fail closed, and deleting a legacy engine once its replacement shipped.',
+      'Recently: list and count queries on the largest accounts from about 15 s to 235 ms, an SMS opt-out model that holds per phone number, and a legacy engine deleted once its replacement shipped.',
     readouts: [
       { value: '15 s → 235 ms', label: 'list and count queries on the largest accounts', selfReported: true },
-      { value: '200+', label: 'merged pull requests in about six months', selfReported: false },
       { value: '2 wk → 1 day', label: 'release cycle after automating deploys', selfReported: true },
+      { value: '5+ years', label: 'shipping SaaS, fintech and data-heavy products', selfReported: false },
     ],
-    readoutsNote: 'Numbers come from my own measurements and counts. Each case study shows how.',
+    readoutsNote: 'Numbers marked with an asterisk are my own measurements.',
     open: 'Open to senior full-stack and backend roles, remote.',
     fit: ['Guadalajara, Mexico', 'UTC−6, overlaps US hours', 'Remote', 'Spanish and English'],
     ctaEmail: 'Email me',
@@ -72,6 +72,7 @@ const en = {
     title: 'Work',
     description: 'Case studies: query performance at scale, messaging consent, attribution, legacy removal, and side projects.',
     intro: 'Each case study names the problem, the constraints, what I decided and what I would change. Company and customer names are left out on purpose.',
+    source: 'The code of this site is public on GitHub.',
     workHeading: 'At work',
     personalHeading: 'Side projects',
     context: 'Context',
@@ -112,7 +113,7 @@ const en = {
   cv: {
     title: 'CV',
     description: 'Download the CV of Jesús Moo, full-stack and backend engineer.',
-    lead: 'A one-page PDF with the same facts as this site.',
+    lead: 'A PDF with the same facts as this site.',
     en: 'CV in English (PDF)',
     es: 'CV in Spanish (PDF)',
   },

@@ -80,7 +80,7 @@ Each row says what leaves the phone, when, and under which setting. Some leave o
 
 The screenshots are captured from the app running in the iOS Simulator with invented Spanish data, then given a caption band in the app's own colors. The README lists each file with the screen and the caption, in the order to upload.
 
-There is one honest gap. The Play phone screenshots are not done, because this Mac has no Android emulator, and iOS captures must not stand in for Android ones. They will come from the closed-test build on a phone. The listing in the repo says so instead of hiding it.
+There is one honest gap. The Play phone screenshots are not done, because this Mac has no Android emulator, and iOS captures must not stand in for Android ones. They will come from the closed-test build on a phone. The listing in the repo says so.
 
 ## What this does not do
 

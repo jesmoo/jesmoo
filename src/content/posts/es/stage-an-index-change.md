@@ -1,5 +1,6 @@
 ---
 title: "Cambia un índice por etapas: que el primer PR no haga nada"
+seoTitle: "Cambia un índice por etapas, primer PR inerte"
 description: "Cómo desplegué un índice de atributos por etapas, empezando con un pull request que no cambia nada, y por qué los índices grandes piden revisar capacidad."
 lang: es
 translationKey: stage-an-index-change
@@ -12,7 +13,7 @@ Despliega un cambio de índice por etapas y haz que la primera sea un pull reque
 
 ## El problema que resolvía
 
-Un search index que usábamos para atributos personalizados crecía con cada atributo nuevo que creaba un cliente. Es un problema de capacidad con cronómetro: entre más personalizan los clientes, más grande el índice, más lentas las construcciones y más pesada la memoria. Quería un diseño cuyo tamaño no dependa de cuántos atributos existan.
+Un search index para atributos personalizados puede crecer con cada atributo que crea un cliente, y con el tiempo eso se vuelve un problema de capacidad. Entre más personalizan los clientes, más grande el índice, más lentas las construcciones y más pesada la memoria. Quería un diseño cuyo tamaño no dependa de cuántos atributos existan.
 
 El detalle es que cambiar el diseño de un índice en colecciones grandes toca tres cosas a la vez: la forma de los datos, la definición del índice y la ruta de lectura. Si haces las tres en un solo deploy, un bug en cualquiera parece un bug en todas.
 
@@ -71,6 +72,6 @@ Dividir por etapas te protege de acoplar varios riesgos en un solo deploy. No te
 
 ## Qué haría diferente
 
-Escribiría la condición de salida de cada etapa antes de empezar, no al llegar a ella. "La etapa 2 termina cuando el campo nuevo coincide con la fuente anterior en todos los registros que revisamos" es una oración que debería existir en el plan, con un script que la evalúe. Las verificaciones que solo viven en tu cabeza son fáciles de saltar. Un plan con compuertas escritas lo puede retomar un compañero, y no te permite saltártelas un día de cansancio.
+Escribiría la condición de salida de cada etapa antes de empezar, no al llegar a ella. "La etapa 2 termina cuando el campo nuevo coincide con la fuente anterior en todos los registros que revisamos" es una oración que debería existir en el plan, con un script que la evalúe. Un plan con compuertas escritas lo puede retomar un compañero.
 
 También decidiría antes el rollback de la última etapa. Cambiar las lecturas es la única etapa con efecto visible para el cliente, y "podemos revertir el deploy" solo es un rollback si el índice viejo todavía existe. Conservarlo hasta que el nuevo haya cargado tráfico real es un seguro barato. La historia completa, incluido el trabajo de filtros contains al que esto alimentó, está en el caso de estudio: [Cómo arreglé los timeouts en las cuentas más grandes de un SaaS B2B](/es/work/largest-tenants-timeouts/).

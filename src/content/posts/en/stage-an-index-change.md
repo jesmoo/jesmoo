@@ -1,5 +1,6 @@
 ---
 title: "Stage an index change so the first PR does nothing"
+seoTitle: "Stage an index change: first PR does nothing"
 description: "How I shipped a new attribute index in stages, starting with a pull request that changes no behavior, and why big index builds need a capacity check."
 lang: en
 translationKey: stage-an-index-change
@@ -12,7 +13,7 @@ Ship an index change in stages, and make the first stage a pull request that cha
 
 ## The problem it solved
 
-A search index we used for custom attributes grew with every new attribute a customer created. That is a capacity problem on a timer: the more customers customize, the larger the index, the slower the builds and the heavier the memory. I wanted a design whose size does not depend on how many attributes exist.
+A search index for custom attributes can grow with every attribute a customer creates, which becomes a capacity problem over time. The more customers customize, the larger the index, the slower the builds and the heavier the memory. I wanted a design whose size does not depend on how many attributes exist.
 
 The catch is that changing an index design on large collections touches three things at once: the data shape, the index definition and the read path. Do all three in one deploy and a bug in any of them looks like a bug in all of them.
 
@@ -71,6 +72,6 @@ Staging protects you from coupling several risks in one deploy. It does not prot
 
 ## What I would do differently
 
-I would write down the exit condition for each stage before starting, not as I reach it. "Stage 2 is done when the new field matches the old source for every record we check" is a sentence that should exist in the plan, with a script that evaluates it. Checks kept in your head are easy to skip. A plan whose gates are written is one a teammate can pick up, and one you cannot talk yourself past on a tired day.
+I would write down the exit condition for each stage before starting, not as I reach it. "Stage 2 is done when the new field matches the old source for every record we check" is a sentence that should exist in the plan, with a script that evaluates it. A plan whose gates are written is one a teammate can pick up.
 
 I would also decide the rollback for the final stage earlier. Switching reads is the one stage with a customer-visible effect, and "we can revert the deploy" is only a rollback if the old index still exists. Keeping it until the new one has carried real traffic is cheap insurance. The wider story, including the contains-filter work this fed into, is in the case study: [Fixing timeouts on the largest accounts of a B2B SaaS](/work/largest-tenants-timeouts/).

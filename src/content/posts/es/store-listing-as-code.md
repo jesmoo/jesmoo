@@ -1,5 +1,6 @@
 ---
 title: "La ficha de tienda y las revisiones de ASO como código en el repo"
+seoTitle: "Ficha de tienda y ASO como código"
 description: "Cómo guardo la ficha de App Store y Play de Egala como archivos de texto con un script de longitudes, respuestas de privacidad y capturas generadas."
 lang: es
 translationKey: store-listing-as-code
@@ -80,7 +81,7 @@ Cada fila dice qué sale del teléfono, cuándo y bajo qué ajuste. Algunas sale
 
 Las capturas salen de la app corriendo en el simulador de iOS con datos inventados en español, y luego llevan una banda de texto con los colores de la propia app. El README lista cada archivo con su pantalla y su texto, en el orden de subida.
 
-Hay un hueco que digo abiertamente. Las capturas de teléfono para Play no están hechas, porque esta Mac no tiene emulador de Android y las capturas de iOS no deben pasar por las de Android. Saldrán de la build de prueba cerrada en un teléfono. La ficha del repo lo dice en lugar de esconderlo.
+Hay un hueco que digo abiertamente. Las capturas de teléfono para Play no están hechas, porque esta Mac no tiene emulador de Android y las capturas de iOS no deben pasar por las de Android. Saldrán de la build de prueba cerrada en un teléfono. La ficha del repo lo dice.
 
 ## Lo que esto no hace
 

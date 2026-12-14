@@ -27,8 +27,9 @@ const { lang, items } = Astro.props;
             </p>
           </div>
           {lead && (
-            <p class="tabular order-first font-display text-2xl leading-none text-accent sm:order-none sm:pt-1 sm:text-right sm:text-3xl">
-              {lead.value}
+            <p class="order-first sm:order-none sm:max-w-[15rem] sm:pt-1 sm:text-right">
+              <span class="tabular block font-display text-2xl leading-none text-accent sm:text-3xl">{lead.value}</span>
+              <span class="mt-1.5 block text-xs leading-snug text-muted">{lead.label}</span>
             </p>
           )}
         </li>
